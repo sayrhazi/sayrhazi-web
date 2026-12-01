@@ -22,3 +22,8 @@ SAYRHAZI-README.md
 *.bak
 *.pyc
 .env*
+
+# Cahier des charges (local, ne pas publier)
+cahier-des-charges.md
+SAYRHAZI-README.md
+migrate_sayrhazi.py
