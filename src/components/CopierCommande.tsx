@@ -9,19 +9,17 @@ export default function CopierCommande({ commande, etiquette }: Proprietes) {
   const [copie, setCopie] = useState(false);
 
   const copier = async () => {
+    if (!navigator.clipboard) {
+      // Fallback accessible : sélection manuelle pour les navigateurs sans API clipboard.
+      window.alert("Copiez manuellement la commande affichée.");
+      return;
+    }
     try {
       await navigator.clipboard.writeText(commande);
       setCopie(true);
       window.setTimeout(() => setCopie(false), 2000);
     } catch {
-      const zone = document.createElement("textarea");
-      zone.value = commande;
-      document.body.appendChild(zone);
-      zone.select();
-      document.execCommand("copy");
-      document.body.removeChild(zone);
-      setCopie(true);
-      window.setTimeout(() => setCopie(false), 2000);
+      window.alert("Copie impossible : sélectionnez la commande et copiez-la manuellement.");
     }
   };
 

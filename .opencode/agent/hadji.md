@@ -1,7 +1,7 @@
 ---
 description: Reviewer qualité Sayrhazi
 mode: primary
-model: opencode/beam-free
+model: opencode/big-pickle
 color: "#F59E0B"
 ---
 

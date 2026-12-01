@@ -81,3 +81,38 @@ Suite :
 - Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue ; aucun commit ni push effectué par Bamse.
 
 Verdict du rôle : TERMINÉ.
+---
+
+task_id: FEATURE-003
+agent: build-back
+status: TERMINÉ
+completed_at: "2026-11-29T13:33:41+00:00"
+summary: Régénération backend.txt sur 0.17.3 — vitrine statique pure, script sync-noyau.cjs corrigé (blocsCommits, condense, en-tête) et aligné, aucune surface d'attaque nouvelle, rapport archivé puis régénéré.
+agent: backend
+status: TERMINÉ
+completed_at: "2026-11-29T13:33:41+00:00"
+summary: Backend confirmé clos sur 0.17.3 ; script sync aligné, condense durci, liens préservés, aucun rework de code nécessaire.
+---
+Date système réelle : 2026-11-29T13:33:41+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : build-front, au nom du rôle build-back) — régénération demandée par le plan (point 94)
+Horodatage completed_at : "2026-11-29T13:33:41+00:00"
+Résumé (summary) : Régénération backend.txt sur 0.17.3 — vitrine statique pure, script sync-noyau.cjs corrigé, aucune surface d'attaque nouvelle.
+
+Vérifications :
+- yarn sync : vert (0.17.3).
+- yarn lint : vert.
+
+Problèmes :
+- FAIBLE (non bloquant) — condense cas pathologique non tronqué.
+- FAIBLE (non bloquant) — clés liens composites.
+- FAIBLE (reconduit) — chronologie 0.14.x, actions Pages, en-têtes, Google Fonts.
+
+Limites :
+- Rendu réel non vérifié.
+
+Verdict du rôle : TERMINÉ.
+

@@ -1211,3 +1211,529 @@ Suite :
 Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
 
 
+
+## Archivé le 2026-11-29T12:59:34+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-11-29T12:59:34+00:00)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-11-24T14:53:08+00:00"
+summary: Audit backend FEATURE-003 (sync-noyau.cjs, workflow Pages, configuration .opencode) : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne reconduites (href sans validation de schÃ©ma, en-tÃªtes, actions non Ã©pinglÃ©es, injection de contenu distant), verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-11-24T14:53:08+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-24T12:06:30+00:00 (Bamse, build-back) ; contexte frontend.txt VALIDÃ‰ du 2026-11-24T13:12:56+00:00 (Ali) relu pour la surface `liens` ; plan.txt du 2026-11-24T13:07:38+00:00
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-11-24T14:53:08+00:00
+RÃ©sumÃ© (summary) : Audit backend FEATURE-003 (sync-noyau.cjs, workflow Pages, configuration .opencode) : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne reconduites (href sans validation de schÃ©ma, en-tÃªtes, actions non Ã©pinglÃ©es, injection de contenu distant), verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ©, renseignÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true`) ; rÃ¨gles lues dans `AGENTS.md`.
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back). Le workflow dÃ©clenche l'audit sÃ©curitÃ© sur `backend.txt` TERMINÃ‰.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-11-24T12:20:47+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement (vÃ©rification de prÃ©sence effectuÃ©e).
+- Acquis des autres agents, non revÃ©rifiÃ©s : `frontend.txt` VALIDÃ‰ (Ali, 13:12:56), `backend.txt` TERMINÃ‰ (Bamse, 12:06:30), `review.txt` VALIDÃ‰ AVEC RÃ‰SERVES (Hadji, 13:15:12), `qa.txt` VALIDÃ‰ AVEC RÃ‰SERVES (Zawadi, 12:24:20). `plan.txt` relu pour les dÃ©cisions 1 Ã  22.
+- Code inspectÃ© : `scripts/sync-noyau.cjs`, `.github/workflows/pages.yml`, `package.json`, `vite.config.ts`, `index.html`, `src/data/versions.ts`, `src/pages/Versions.tsx`, `src/pages/Accueil.tsx`, `src/data/site.ts`, `src/components/CopierCommande.tsx`, `public/*.svg`, `.opencode/opencode.json`, `.opencode/workflow.yaml`, `.opencode/backup/*`, `.gitignore`. Recherche ciblÃ©e sur l'arbre `src/` et `.opencode/` (hors `node_modules/`, `dist/`).
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003) :
+- `scripts/sync-noyau.cjs` (293 lignes) : unique composant backend, exÃ©cutÃ© par `predev`, `prebuild` et `sync`. Lit `package.json` et `CHANGELOG.md` du noyau depuis `SAYRHAZI_CORE_DIR` ou `raw.githubusercontent.com/sayrhazi/sayrhazi/main`, parse le texte seul, rÃ©gÃ©nÃ¨re `src/data/site.ts` et les entrÃ©es manquantes de `src/data/versions.ts`, timeout 15 s, aucune exÃ©cution de contenu distant, sortie 0 avec repli sur les fichiers committÃ©s.
+- `.github/workflows/pages.yml` : dÃ©ploiement Pages (permissions, actions, injection de contenu distant au build).
+- `package.json` : scripts `dev`, `sync`, `predev`, `prebuild`, `build`, `postbuild`, `lint`, `test` ; dÃ©pendances figÃ©es.
+- Configuration `.opencode/` synchronisÃ©e depuis le noyau : `opencode.json`, `workflow.yaml`, `models.yaml`, `services.py`, `watch-work.py`, `sayrhazi-serveur.py`, `agent/*.md`, `backup/*`, `static/*`. Aucun secret rÃ©el dÃ©tectÃ©.
+- Surface frontend directement liÃ©e au backend : champ optionnel `liens?: { nom: string; href: string }[]` de `EntreeVersion` dans `src/data/versions.ts` et son rendu dans `src/pages/Versions.tsx` (href dynamique), dÃ©jÃ  auditionnÃ© en octobre, reconduit ici.
+
+VÃ©rifications effectuÃ©es :
+1. Injections / XSS (frontend liÃ©) : recherche ciblÃ©e dans `src/` sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `localStorage`, `sessionStorage`, `document.cookie`, `fetch(`, `axios`, `XMLHttpRequest`, `WebSocket`, `EventSource` â€” aucun rÃ©sultat ; recherche complÃ©mentaire sur `javascript:`, `data:`, `blob:` â€” aucun rÃ©sultat. `VERSION_NOYAU`, `lien.nom` et `point` sont rendus en nÅ“uds texte avec Ã©chappement React par dÃ©faut ; aucun `href`, `src` ni sÃ©lecteur construit depuis une entrÃ©e visiteur. Le champ `liens` reste saisi manuellement et revu ; le sync ne l'alimente jamais.
+2. Liens externes : les trois URL du champ `liens` (0.14.0, 0.13.3) et les six URL de la section documentation sont des chaÃ®nes littÃ©rales `https://github.com/sayrhazi/sayrhazi/...`, toutes en `target="_blank"` avec `rel="noreferrer noopener"` explicite ; aucune URL construite Ã  partir du hash, de l'URL courante ou d'une donnÃ©e utilisateur. Le lien d'annonce du hero est interne et passe par `Link`. Le rendu a Ã©tÃ© Ã©tendu Ã  l'article Â« DerniÃ¨re version Â» (correction de la rÃ©serve QA FAIBLE 03) sans changement de nature.
+3. Origine du champ `liens` : `scripts/sync-noyau.cjs` gÃ©nÃ¨re les entrÃ©es manquantes avec `version`, `date` et `points` uniquement (ligne 262), insÃ©rÃ©es avant l'ancre `export const VERSIONS...` ; il n'Ã©crit jamais `liens`, `href` ni aucune valeur issue du texte distant dans un attribut d'URL. Le champ ajoutÃ© par Ali reste donc saisi manuellement et revu, sans vecteur d'injection depuis le `CHANGELOG.md` amont.
+4. MÃ©tadonnÃ©es OG : quatre balises Ã  valeurs littÃ©rales dans `index.html` (`og:title`, `og:description`, `og:type`, `og:site_name`), sans interpolation ni attribut d'URL ; aucun impact sur la surface d'attaque. Pas de `og:image` ni `og:url` (dette qualitÃ©).
+5. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es â€” aucun secret rÃ©el. Seuls faux positifs documentaires : rÃ´les d'agents, `context_tokens` de `.opencode/models.yaml` (mÃ©triques de contexte) et `id-token: write` de `.github/workflows/pages.yml` (permission OIDC standard du dÃ©ploiement Pages). Les sauvegardes de `.opencode/backup/` ne contiennent aucune valeur sensible.
+6. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement : absents du pÃ©rimÃ¨tre publiÃ© ; aucune donnÃ©e utilisateur collectÃ©e ni consultÃ©e au runtime.
+7. Appels externes et CORS : aucun `fetch`, `axios` ni WebSocket au runtime du site ; l'annonce hero et les liens doc sont de simples navigations ; CORS sans objet. L'unique appel rÃ©seau est dans `scripts/sync-noyau.cjs` au build/dev (voir FAIBLE 06).
+8. DÃ©pendances et supply-chain : aucun changement de `package.json` ni de `yarn.lock` dans le diff auditÃ© ; zÃ©ro dÃ©pendance ajoutÃ©e ; versions figÃ©es Ã  l'unitÃ© (`react 18.3.1`, `vite 5.4.11`, etc.). `postbuild` copie `dist/index.html` vers `dist/404.html` via une chaÃ®ne fixe, sans entrÃ©e utilisateur.
+9. Fichiers servis : seuls `public/logo-sayrhazi.svg` et `public/sayrhazi-logo.svg` sont copiÃ©s dans `dist/` ; SVG vÃ©rifiÃ©s, sans script ni Ã©lÃ©ment interactif. `.opencode/` et `scripts/` ne sont pas servis par Vite (outDir `dist/`, pas de `publicDir` Ã©tendu).
+10. Configuration `.opencode/` : `opencode.json` durcit les permissions (`playwright_*`: deny, `external_directory`: ask, `question`: ask) ; MCP Playwright activÃ© mais ses outils refusÃ©s. `workflow.yaml` dÃ©clenche review/security/visual_qa sur `backend.txt` TERMINÃ‰. Aucun secret, aucun jeton, aucune URL non attendue.
+11. En-tÃªtes et protection HTTP : aucun en-tÃªte ajoutÃ© dans le dÃ©pÃ´t ; protection effective dÃ©lÃ©guÃ©e Ã  GitHub Pages et non vÃ©rifiable ici.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©. Les Ã©carts de contenu (VERSION_NOYAU 0.16.0 face au noyau 0.17.0 et synthÃ¨ses tronquÃ©es) sont consignÃ©s INFORMATIF par Hadji/Lawibrahim et ne sont pas requalifiÃ©s ici (pas des failles de sÃ©curitÃ©).
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” Le champ `liens` est rendu par `href={lien.href}` dans `Versions.tsx` (lignes 45 et 81) sans contrÃ´le de schÃ©ma. Les valeurs actuelles sont statiques et sÃ»res, et le script de sync ne les alimente pas ; toute automatisation ou saisie future pourrait en revanche introduire un `javascript:` ou un hÃ´te tiers. Recommandation Ã  Ali : conserver la saisie manuelle relue ou filtrer explicitement le protocole (`https:`) et l'hÃ´te (`github.com`) avant rendu.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s dans le dÃ©pÃ´t : ni CSP, ni `X-Content-Type-Options`, ni `Referrer-Policy`, ni HSTS ; protection rÃ©elle dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici (hors pÃ©rimÃ¨tre modifiÃ©).
+- FAIBLE 03 (reconduit) â€” Tiers vie privÃ©e inchangÃ© : feuilles Google Fonts chargÃ©es en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI possible sur une CSS Ã©volutive.
+- FAIBLE 04 (reconduit) â€” Repli de copie dÃ©prÃ©ciÃ© (`document.execCommand("copy")` dans `CopierCommande.tsx`) et clÃ©s de liste fragiles (`point.slice(0, 32)` dans `Versions.tsx`, `key={lien.href}` pour les nouveaux liens) : inchangÃ©s ou de mÃªme nature, dette qualitÃ© sans faille.
+- FAIBLE 05 (reconduit) â€” Actions du workflow Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`), hors pÃ©rimÃ¨tre modifiÃ©.
+- FAIBLE 06 (reconduit) â€” IntÃ©gritÃ© du contenu distant confiÃ©e au TLS et Ã  la revue du diff : les entrÃ©es 0.16.0, 0.15.0, 0.14.2 et 0.14.1 proviennent du `CHANGELOG.md` amont condensÃ© par `condense()` ; une compromission amont s'Ã©crirait en texte jamais exÃ©cutÃ©, mais serait publiÃ©e au build ou au dev suivant. Le champ `liens` reste hors de ce flux. La troncature de `condense()` (ligne 138, `texte.slice(0, MAX_POINT)`) peut couper Ã  l'intÃ©rieur d'une citation (FAIBLE reconduit, recommandation Ã  Bamse).
+- FAIBLE 07 (reconduit) â€” En-tÃªte de `scripts/sync-noyau.cjs` ligne 3 pÃ©rimÃ© (Â« build uniquement Â» alors que `predev` et `sync` exÃ©cutent aussi le script) ; recommandation Ã  Bamse d'aligner sur Â« au build et en dev via predev (plus sync manuel), jamais au runtime Â».
+- FAIBLE 08 (nouveau) â€” `@playwright/mcp@latest` dans `.opencode/opencode.json` n'est pas Ã©pinglÃ© Ã  une version prÃ©cise (supply-chain, rÃ©cupÃ©ration au lancement). AttÃ©nuÃ© par `playwright_*`: deny et par le caractÃ¨re local/dev de l'outil ; Ã  Ã©pingler lors de la prochaine retouche.
+- FAIBLE 09 (nouveau, informatif) â€” Invocations `subprocess` avec `shell=True` dans l'outillage local (`.opencode/services.py`, `watch-work.py`, `sayrhazi-serveur.py`) sur Windows, Ã  partir de chaÃ®nes construites par l'engine. Outiling local uniquement, non publiÃ© dans `dist/` ; aucune exposition publique. Ã€ durcir (shlex/argv) si l'outillage est distribuÃ© ou exposÃ©.
+- FAIBLE 10 (reconduit) â€” HygiÃ¨ne de configuration : `quality.design_required` Ã  true malgrÃ© l'arbitrage Ali sans `design.txt` ; Â§4 Â« RÃ¨gles locales du projet Â» de `AGENTS.md` toujours Ã  complÃ©ter ; `integration.playwright_available` Ã  false alors que la QA navigateur rÃ©elle a Ã©tÃ© effectuÃ©e. `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore` (risque de commit accidentel d'artefacts locaux).
+
+Non requalifiÃ©, autoritÃ© Hadji/Lawibrahim :
+- `VERSION_NOYAU` Ã  0.16.0 contre un noyau annoncÃ© Ã  0.17.0, et synthÃ¨ses de release tronquÃ©es Ã  l'intÃ©rieur de citations (fin en Â« â€¦ Â») : Ã©carts de contenu et de lisibilitÃ©, pas des failles de sÃ©curitÃ©.
+
+Corrections recommandÃ©es (Ã  Ali et Bamse, agents builders, non bloquantes) :
+- FAIBLE 01 : maintenir le champ `liens` en saisie manuelle relue ; si une gÃ©nÃ©ration automatique est envisagÃ©e, valider le schÃ©ma d'URL (protocole `https:` et hÃ´te attendu) avant de l'injecter dans `href`.
+- FAIBLE 02 : documenter au dÃ©ploiement les en-tÃªtes servis par GitHub Pages et, si possible, ajouter une CSP restrictive (`default-src 'self'`, domaines de polices autorisÃ©s), sans bloquer cette tÃ¢che.
+- FAIBLE 03 : si la contrainte vie privÃ©e se durcit, auto-hÃ©berger DM Sans et IBM Plex Mono et retirer les `preconnect` vers le fournisseur.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA, avec commentaire de version, Ã  la prochaine retouche de `pages.yml`.
+- FAIBLE 06 : conserver la revue humaine du diff gÃ©nÃ©rÃ© avant publication et maintenir le sync strictement textuel ; tout futur champ d'URL gÃ©nÃ©rÃ© devra repasser l'audit avant publication.
+- FAIBLE 07 : aligner l'en-tÃªte de `scripts/sync-noyau.cjs` sur l'exÃ©cution rÃ©elle (`predev`, `prebuild`, `sync`).
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise dans `.opencode/opencode.json`.
+- FAIBLE 09 : durcir les `subprocess` de l'outillage local (Ã©viter `shell=True` ou valider/Ã©chapper les arguments) si distribution ou exposition.
+- FAIBLE 10 : complÃ©ter `.gitignore` (`.opencode/backup/`, `.opencode/__pycache__/`, `.env*`) et aligner `quality.design_required` et `integration.playwright_available` avec le plan.
+- Maintenir `rel="noreferrer noopener"` explicite sur tout lien externe en `target="_blank"` et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur le composant backend (`sync-noyau.cjs`), le workflow Pages, `package.json`, les fichiers servis et la surface frontend directement liÃ©e (`versions.ts`, `Versions.tsx`, `Accueil.tsx`, `index.html`), avec leurs dÃ©pendances directes (`site.ts`), sans rejouement de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan de vulnÃ©rabilitÃ©s ; `yarn lint` vert admis depuis `frontend.txt`, proportionnalitÃ© Ã  une production de contenu statique.
+- Les 16 fichiers `.opencode/` modifiÃ©s et les 12 entrÃ©es non suivies n'ont pas Ã©tÃ© relus intÃ©gralement (hors pÃ©rimÃ¨tre backend strict) ; recherche ciblÃ©e de secrets et de motifs dangereux effectuÃ©e, aucun rÃ©sultat exploitable. Les fichiers volumineux de l'engine (`sayrhazi-serveur.py`, `watch-work.py`, `sayrhazi-modules.py`) sont de l'outillage local non publiÃ© et n'ont fait l'objet que d'un triage par motifs.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude factuelle des versions 0.13.3, 0.14.0, 0.15.0 et 0.16.0 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu du hero, de la page `/versions`, responsive et console rÃ©servÃ©s Ã  Zawadi, non dÃ©duits du seul code.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; aucune modification backend appliquÃ©e ce tour au-delÃ  de la relÃ¨ve dÃ©jÃ  livrÃ©e.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review qualitÃ© du contenu Ã©ditorial (0.13.3/0.14.0, annonce hero, liens doc, synthÃ¨ses tronquÃ©es) â€” dÃ©jÃ  VALIDÃ‰ AVEC RÃ‰SERVES.
+- Zawadi : QA rÃ©elle aprÃ¨s rechargement du serveur (hero, page /versions, section documentation, responsive, console).
+- Lawibrahim : arbitrages VERSION_NOYAU (0.16.0 face au noyau 0.17.0) et condense sync ; archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE Ã  la prochaine retouche des fichiers concernÃ©s ; aucun blocage sÃ©curitÃ© pour cette tÃ¢che.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+filePath">
+C:\Users\Lawibrahim\Documents\Sayrhazi-web\.opencode\resume\security.txt
+
+
+## Archivé le 2026-11-29T13:14:36+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-11-29T13:14:36+00:00)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-11-29T12:59:34+00:00"
+summary: RÃ©-audit backend FEATURE-003 sur l'Ã©tat de travail courant (vitrine 0.17.3, contenu Ã©ditorial ajoutÃ©, runtime local retirÃ©) : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne reconduites, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-11-29T12:59:34+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-24T12:06:30+00:00 (Bamse, build-back) ; Ã©tat de travail courant au 2026-11-29 (noyau 0.17.3 du 2026-11-28, diff non committÃ© sur index.html, src/data/site.ts, src/data/versions.ts et src/pages/*)
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-11-29T12:59:34+00:00
+RÃ©sumÃ© (summary) : RÃ©-audit backend FEATURE-003 sur l'Ã©tat de travail courant (vitrine 0.17.3, contenu Ã©ditorial ajoutÃ©, runtime local retirÃ©) : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne reconduites, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true`) ; rÃ¨gles lues dans `AGENTS.md`.
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back), dÃ©clencheur de l'Ã©tape sÃ©curitÃ© dans `.opencode/workflow.yaml`.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-11-24T14:53:08+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement (vÃ©rification de prÃ©sence effectuÃ©e).
+- Acquis des autres agents, non revÃ©rifiÃ©s : `backend.txt` TERMINÃ‰ (Bamse, 12:06:30). Les rapports `frontend.txt`, `review.txt` et `qa.txt` ont Ã©tÃ© relus au tour prÃ©cÃ©dent et ne sont pas requalifiÃ©s ici.
+- Changement d'Ã©tat depuis le dernier audit : six commits sont intervenus (dont les fusions #1 et #2) et l'arbre de travail porte un diff non committÃ©. Le backend lui-mÃªme est inchangÃ© (`scripts/sync-noyau.cjs` stable) ; la vitrine passe de 0.16.0 Ã  0.17.3 (2026-11-28) et le runtime local (watcher/serveur/dashboard en Python) est retirÃ© du projet, conformÃ©ment au noyau 0.17.2.
+- Code inspectÃ© ce tour : `git diff` ciblÃ© sur `index.html`, `src/data/site.ts`, `src/data/versions.ts`, `src/pages/Accueil.tsx`, `src/pages/Agents.tsx`, `src/pages/Demarrage.tsx`, `src/pages/Versions.tsx` ; relance des vÃ©rifications de secrets et de motifs dangereux sur `src/`, `.opencode/` et `scripts/` ; dÃ©pendances directes dÃ©jÃ  auditÃ©es (`sync-noyau.cjs`, `site.ts`, `Versions.tsx`) non relues intÃ©gralement.
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003 et surface liÃ©e) :
+- `scripts/sync-noyau.cjs` (293 lignes) : unique composant backend, exÃ©cutÃ© par `predev`, `prebuild` et `sync`. Lit `package.json` et `CHANGELOG.md` du noyau depuis `SAYRHAZI_CORE_DIR` ou `raw.githubusercontent.com/sayrhazi/sayrhazi/main`, parse le texte seul, rÃ©gÃ©nÃ¨re `src/data/site.ts` et les entrÃ©es manquantes de `src/data/versions.ts`, timeout 15 s, aucune exÃ©cution de contenu distant, sortie 0 avec repli sur les fichiers committÃ©s.
+- `.github/workflows/pages.yml` : permissions OIDC minimales, actions Ã©pinglÃ©es aux tags majeurs, sync rÃ©seau au build.
+- `package.json` : dÃ©pendances figÃ©es, `postbuild` Ã  chaÃ®ne fixe.
+- Diff de contenu ajoutÃ© : quatre entrÃ©es de versions 0.17.0 Ã  0.17.3, deux mÃ©tadonnÃ©es OG (`og:url`, `og:image`), sections Â« RÃ´les & workflow Â» (Accueil), Â« ModÃ¨les par agent Â», Â« Ordre courant Â», Â« IdentitÃ© visuelle Â» (Agents), Â« Ce que fait l'installation Â» (Demarrage), badge Â« Nouveau Â» (Versions).
+- Configuration `.opencode/` restante : `opencode.json` (permissions `playwright_*`: deny, `external_directory`: ask, `question`: ask), `workflow.yaml`, `models.yaml`, fiches agent, sauvegardes. Les anciens fichiers runtime Python (`services.py`, `watch-work.py`, `watch-tui.py`, `watch-web.py`, `sayrhazi-serveur.py`, `sayrhazi-modules.py`) sont supprimÃ©s de l'arbre de travail.
+
+VÃ©rifications effectuÃ©es :
+1. Injections / XSS : recherche ciblÃ©e sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `localStorage`, `sessionStorage`, `document.cookie`, `fetch(`, `axios`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `javascript:`, `data:`, `blob:` dans `src/` : aucun rÃ©sultat. Tout le contenu ajoutÃ© est du texte littÃ©ral ou des nÅ“uds React Ã©chappÃ©s par dÃ©faut ; les `<pre>` contiennent du texte statique, aucun `dangerouslySetInnerHTML`.
+2. Liens externes ajoutÃ©s : les deux liens de la section Â« RÃ´les & workflow Â» et le lien `docs/agents.md â†—` de la page Agents sont des URL littÃ©rales `https://github.com/sayrhazi/sayrhazi/...`, toutes en `target="_blank"` avec `rel="noreferrer noopener"` explicite. Le champ `liens` de `versions.ts` reste saisi manuellement : le sync n'Ã©crit jamais `href` ni aucune valeur issue du texte distant dans un attribut d'URL. Aucune URL construite depuis le hash, l'URL courante ou une entrÃ©e visiteur.
+3. MÃ©tadonnÃ©es OG ajoutÃ©es : `og:url` (`https://sayrhazi.github.io/sayrhazi-web/`) et `og:image` (`.../logo-sayrhazi.svg`) sont des chaÃ®nes littÃ©rales, sans interpolation ; l'image pointe vers un SVG local dÃ©jÃ  vÃ©rifiÃ© sans script. Aucun impact sur la surface d'attaque. Les balises `og:title`, `og:description`, `og:type`, `og:site_name` restent inchangÃ©es et sÃ»res.
+4. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es : aucun secret rÃ©el. Seuls faux positifs documentaires (`context_tokens` de `models.yaml`, `id-token: write` de `pages.yml`, rÃ´les d'agents). Aucun secret dans `.opencode/backup/`.
+5. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement : absents du site publiÃ© ; aucune donnÃ©e utilisateur collectÃ©e ni consultÃ©e au runtime. Les portions documentaires sur `sayrhazi server` et l'installation dÃ©crivent l'outillage local, elles n'ajoutent aucun comportement au site.
+6. Appels externes et CORS : aucun appel rÃ©seau au runtime du site ; l'unique appel rÃ©seau reste dans `scripts/sync-noyau.cjs` au build/dev (voir FAIBLE 06). CORS sans objet.
+7. DÃ©pendances et supply-chain : aucun changement de `package.json` ni de `yarn.lock` ; zÃ©ro dÃ©pendance ajoutÃ©e ; versions figÃ©es Ã  l'unitÃ©. `postbuild` copie `dist/index.html` vers `dist/404.html` via une chaÃ®ne fixe.
+8. Fichiers servis : seuls les deux SVG de `public/` sont copiÃ©s dans `dist/` ; `.opencode/` et `scripts/` ne sont pas servis. La suppression des fichiers runtime Python rÃ©duit la surface locale sans crÃ©er de nouvelle exposition.
+9. IntÃ©gritÃ© du contenu distant : les entrÃ©es 0.17.0 Ã  0.17.3 (comme 0.16.0 Ã  0.14.1) proviennent du `CHANGELOG.md` amont condensÃ© ; texte jamais exÃ©cutÃ©, publiÃ© au build/dev suivant aprÃ¨s revue du diff (FAIBLE 06).
+10. En-tÃªtes : aucun en-tÃªte de sÃ©curitÃ© versionnÃ© dans le dÃ©pÃ´t ; protection effective dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©. Les Ã©carts de contenu antÃ©rieurs (VERSION_NOYAU pÃ©rimÃ©, synthÃ¨ses tronquÃ©es) sont dÃ©sormais rÃ©sorbÃ©s par la montÃ©e Ã  0.17.3 et par l'ajout des points complets ; non requalifiÃ©s ici (autoritÃ© Hadji/Lawibrahim).
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” Le champ `liens` est rendu par `href={lien.href}` dans `Versions.tsx` sans contrÃ´le de schÃ©ma. Valeurs actuelles statiques et sÃ»res ; le sync ne les alimente pas. Toute automatisation ou saisie future pourrait introduire un `javascript:` ou un hÃ´te tiers. Recommandation Ã  Ali : conserver la saisie manuelle relue ou filtrer explicitement le protocole (`https:`) et l'hÃ´te (`github.com`) avant rendu.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s : ni CSP, ni `X-Content-Type-Options`, ni `Referrer-Policy`, ni HSTS ; protection rÃ©elle dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+- FAIBLE 03 (reconduit) â€” Tiers vie privÃ©e inchangÃ© : feuilles Google Fonts chargÃ©es en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI possible sur une CSS Ã©volutive.
+- FAIBLE 04 (reconduit) â€” Repli de copie dÃ©prÃ©ciÃ© (`document.execCommand("copy")` dans `CopierCommande.tsx`) et clÃ©s de liste fragiles (`point.slice(0, 32)` dans `Versions.tsx`, `key={lien.href}`) : dette qualitÃ© sans faille.
+- FAIBLE 05 (reconduit) â€” Actions du workflow Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
+- FAIBLE 06 (reconduit) â€” IntÃ©gritÃ© du contenu distant confiÃ©e au TLS et Ã  la revue du diff : le `CHANGELOG.md` amont condensÃ© est publiÃ© au build/dev suivant ; une compromission amont s'Ã©crirait en texte jamais exÃ©cutÃ©. La troncature de `condense()` (ligne 138) peut encore couper Ã  l'intÃ©rieur d'une citation ; recommandation Ã  Bamse.
+- FAIBLE 07 (reconduit) â€” En-tÃªte de `scripts/sync-noyau.cjs` ligne 3 pÃ©rimÃ© (Â« build uniquement Â» alors que `predev` et `sync` exÃ©cutent aussi le script).
+- FAIBLE 08 (reconduit) â€” `@playwright/mcp@latest` dans `.opencode/opencode.json` n'est pas Ã©pinglÃ© Ã  une version prÃ©cise ; attÃ©nuÃ© par `playwright_*`: deny et par le caractÃ¨re local/dev de l'outil.
+- FAIBLE 09 (reconduit) â€” HygiÃ¨ne de configuration et de dÃ©pÃ´t : `quality.design_required` Ã  true malgrÃ© l'arbitrage Ali sans `design.txt` ; Â§4 Â« RÃ¨gles locales du projet Â» de `AGENTS.md` toujours Ã  complÃ©ter ; `integration.playwright_available` Ã  false alors que la QA navigateur rÃ©elle a Ã©tÃ© effectuÃ©e ; `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore`.
+- RetirÃ© ce tour : l'ancien FAIBLE 09 (invocations `subprocess` avec `shell=True` dans l'outillage Python local) n'est plus applicable : ces fichiers (`services.py`, `watch-work.py`, `sayrhazi-serveur.py`, etc.) sont supprimÃ©s de l'arbre de travail et le runtime vit dÃ©sormais dans le noyau installÃ©, hors de ce dÃ©pÃ´t.
+
+Corrections recommandÃ©es (Ã  Ali et Bamse, agents builders, non bloquantes) :
+- FAIBLE 01 : maintenir le champ `liens` en saisie manuelle relue ; si une gÃ©nÃ©ration automatique est envisagÃ©e, valider le schÃ©ma d'URL (protocole `https:` et hÃ´te attendu) avant de l'injecter dans `href`.
+- FAIBLE 02 : documenter au dÃ©ploiement les en-tÃªtes servis par GitHub Pages et, si possible, ajouter une CSP restrictive, sans bloquer cette tÃ¢che.
+- FAIBLE 03 : si la contrainte vie privÃ©e se durcit, auto-hÃ©berger DM Sans et IBM Plex Mono et retirer les `preconnect` vers le fournisseur.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA, avec commentaire de version, Ã  la prochaine retouche de `pages.yml`.
+- FAIBLE 06 : conserver la revue humaine du diff gÃ©nÃ©rÃ© avant publication et maintenir le sync strictement textuel ; tout futur champ d'URL gÃ©nÃ©rÃ© devra repasser l'audit avant publication.
+- FAIBLE 07 : aligner l'en-tÃªte de `scripts/sync-noyau.cjs` sur l'exÃ©cution rÃ©elle (`predev`, `prebuild`, `sync`).
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise dans `.opencode/opencode.json`.
+- FAIBLE 09 : complÃ©ter `.gitignore` (`.opencode/backup/`, `.opencode/__pycache__/`, `.env*`) et aligner `quality.design_required` et `integration.playwright_available` avec le plan.
+- Maintenir `rel="noreferrer noopener"` explicite sur tout lien externe en `target="_blank"` et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur le diff courant et le composant backend (`sync-noyau.cjs`), sans rejouement de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan de vulnÃ©rabilitÃ©s ; verts antÃ©rieurs admis par proportionnalitÃ© Ã  une production de contenu statique.
+- `node_modules/` et `dist/` non auditÃ©s exhaustivement ; veille CVE des dÃ©pendances transitives non rejouÃ©e en ligne.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude factuelle des versions 0.17.0 Ã  0.17.3 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu de la vitrine 0.17.3, responsive et console rÃ©servÃ©s Ã  Zawadi, non dÃ©duits du seul code.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; aucun changement backend appliquÃ© depuis sa production.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review qualitÃ© du contenu 0.17.3 (versions, rÃ´les, installation, identitÃ© visuelle).
+- Zawadi : QA rÃ©elle aprÃ¨s rechargement du serveur (hero, versions, documentation, responsive, console).
+- Lawibrahim : arbitrages VERSION_NOYAU 0.17.3, condense sync et archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE Ã  la prochaine retouche des fichiers concernÃ©s ; aucun blocage sÃ©curitÃ© pour cette tÃ¢che.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+
+
+## Archivé le 2026-11-29T13:15:35+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-11-29T13:15:35+00:00, sans changement de source)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-11-29T13:14:36+00:00"
+summary: RÃ©-audit backend FEATURE-003 aprÃ¨s durcissement du sync et retrait des API dÃ©prÃ©ciÃ©es : corrections appliquÃ©es vÃ©rifiÃ©es, aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-11-29T13:14:36+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-24T12:06:30+00:00 (Bamse, build-back) ; Ã©tat de travail courant au 2026-11-29T13:14 (server reconcile 16bb063 ; noyau 0.17.3, workflow.version 0.17.3)
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-11-29T13:14:36+00:00
+RÃ©sumÃ© (summary) : RÃ©-audit backend FEATURE-003 aprÃ¨s durcissement du sync et retrait des API dÃ©prÃ©ciÃ©es : corrections appliquÃ©es vÃ©rifiÃ©es, aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true`). Le fichier porte dÃ©sormais `workflow.version: "0.17.3"`, `design_required: false`, `playwright_available: true` et la clÃ© `designer` a Ã©tÃ© retirÃ©e au profit de `builder-front`/`builder-back`.
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back), dÃ©clencheur de l'Ã©tape sÃ©curitÃ© dans `.opencode/workflow.yaml`.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-11-29T12:59:34+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement.
+- Acquis des autres agents, non revÃ©rifiÃ©s : `backend.txt` TERMINÃ‰ (Bamse, 12:06:30).
+- Changement d'Ã©tat depuis le dernier audit : `git diff` ciblÃ© montre des modifications supplÃ©mentaires sur `scripts/sync-noyau.cjs`, `src/components/CopierCommande.tsx`, `src/pages/Versions.tsx`, `AGENTS.md` et `.opencode/sayrhazi.yaml`, correspondant Ã  l'application de plusieurs recommandations FAIBLE. Aucun nouveau rapport d'implÃ©mentation backend n'a Ã©tÃ© produit ; `backend.txt` reste inchangÃ©.
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003 et surface liÃ©e) :
+- `scripts/sync-noyau.cjs` : en-tÃªte alignÃ© sur l'exÃ©cution rÃ©elle ; `condense()` durci (Ã©quilibre des parenthÃ¨ses et des guillemets Â« Â», repli balancing avant troncature MAX_POINT) ; `blocsCommits()` Ã©tendu pour prÃ©server le champ `liens` des entrÃ©es committÃ©es ; aucun changement du flux rÃ©seau (RAW_BASE figÃ©, TIMEOUT_MS 15000, parsing texte seul, repli committÃ©, sortie 0).
+- `src/components/CopierCommande.tsx` : suppression du repli `document.execCommand("copy")`, remplacÃ© par un `window.alert` invitant Ã  la copie manuelle ; aucun DOM injectÃ©, aucune valeur construite depuis une entrÃ©e utilisateur.
+- `src/pages/Versions.tsx` : clÃ©s de liste des points remplacÃ©es par `${version}-${index}` ; le rendu des `liens` reste inchangÃ© (`href={lien.href}`, `key={lien.href}`, `rel="noreferrer noopener"`).
+- `AGENTS.md` Â§4 complÃ©tÃ© (stack, commandes, rÃ¨gles de liens externes, absence d'appel rÃ©seau au runtime).
+- Configuration et contenu dÃ©jÃ  auditÃ©s au tour prÃ©cÃ©dent (noyau 0.17.3, OG `og:url`/`og:image`, sections RÃ´les/ModÃ¨les/Installation, suppression du runtime Python local) non relus intÃ©gralement.
+
+VÃ©rifications effectuÃ©es :
+1. Flux rÃ©seau backend : inchangÃ©. `fetchText` utilise `fetch` avec `AbortController` et `TIMEOUT_MS` 15 000 ; `RAW_BASE` reste `https://raw.githubusercontent.com/sayrhazi/sayrhazi/main`, sans authentification ni token ; `SAYRHAZI_CORE_DIR` reste une lecture locale optionnelle de `package.json`/`CHANGELOG.md`. Aucune exÃ©cution de contenu distant, aucune Ã©criture hors `src/data/site.ts` et `src/data/versions.ts`, sortie 0 avec repli sur les fichiers committÃ©s.
+2. Durcissement de `condense()` : `equilibre()` vÃ©rifie dÃ©sormais l'Ã©quilibre des parenthÃ¨ses ET des guillemets franÃ§ais ; `couper()` recherche le premier sÃ©parateur Ã©quilibrÃ© en avanÃ§ant ; le repli de troncature Ã  `MAX_POINT` recule jusqu'Ã  un point d'Ã©quilibre. Les boucles (`while`) bornent leur index et ne peuvent pas tourner indÃ©finiment. Aucune nouvelle expression rÃ©guliÃ¨re dangereuse, aucune exÃ©cution de code.
+3. PrÃ©servation du champ `liens` par `blocsCommits()` : la nouvelle expression capture le bloc `liens` des entrÃ©es dÃ©jÃ  committÃ©es et le rÃ©insÃ¨re tel quel lors d'une rÃ©gÃ©nÃ©ration. Ce contenu provient du fichier local `versions.ts` (statique), jamais du `CHANGELOG.md` distant. Aucun nouveau vecteur d'injection d'URL. Les entrÃ©es gÃ©nÃ©rÃ©es depuis le rÃ©seau restent limitÃ©es Ã  `version`, `date` et `points`.
+4. Injections / XSS : recherche ciblÃ©e dans `src/` sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `javascript:`, `data:`, `blob:` : aucun rÃ©sultat. Le `window.alert` ajoutÃ© affiche un message littÃ©ral ; les points et `lien.nom` restent des nÅ“uds texte Ã©chappÃ©s par React.
+5. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es : aucun secret rÃ©el ; faux positifs documentaires connus uniquement (`context_tokens`, `id-token: write`).
+6. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement : absents du site publiÃ© ; aucun appel rÃ©seau au runtime. CORS sans objet.
+7. DÃ©pendances et supply-chain : aucun changement de `package.json` ni de `yarn.lock` ; zÃ©ro dÃ©pendance ajoutÃ©e ; versions figÃ©es.
+8. Fichiers servis et en-tÃªtes : seuls les deux SVG de `public/` sont servis ; `.opencode/` et `scripts/` exclus de `dist/`. Aucun en-tÃªte de sÃ©curitÃ© versionnÃ©, protection dÃ©lÃ©guÃ©e Ã  GitHub Pages.
+9. Configuration : `design_required: false` et `playwright_available: true` alignÃ©s avec le plan et la QA rÃ©elle ; `AGENTS.md` Â§4 complÃ©tÃ© ; absence de secret dans `.opencode/backup/`.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©.
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” Le champ `liens` est rendu par `href={lien.href}` dans `Versions.tsx` sans contrÃ´le de schÃ©ma. Valeurs actuelles statiques et sÃ»res ; le sync ne les alimente pas. Recommandation Ã  Ali : conserver la saisie manuelle relue ou filtrer explicitement le protocole (`https:`) et l'hÃ´te (`github.com`) avant rendu.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s : ni CSP, ni `X-Content-Type-Options`, ni `Referrer-Policy`, ni HSTS ; protection rÃ©elle dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+- FAIBLE 03 (reconduit) â€” Tiers vie privÃ©e inchangÃ© : feuilles Google Fonts chargÃ©es en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI possible.
+- FAIBLE 04 (rÃ©siduel) â€” ClÃ©s de liste `key={lien.href}` conservÃ©es pour les liens ; les clÃ©s des points ont Ã©tÃ© corrigÃ©es et `document.execCommand("copy")` supprimÃ©. Risque rÃ©siduel uniquement si deux liens partagent la mÃªme URL. Recommandation Ã  Ali : clÃ© composite `${version}-${index}`.
+- FAIBLE 05 (reconduit) â€” Actions du workflow Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
+- FAIBLE 06 (rÃ©siduel) â€” IntÃ©gritÃ© du contenu distant confiÃ©e au TLS et Ã  la revue du diff : le `CHANGELOG.md` amont condensÃ© est publiÃ© au build/dev suivant ; une compromission amont s'Ã©crirait en texte jamais exÃ©cutÃ©. La troncature Ã  l'intÃ©rieur d'une citation ou de parenthÃ¨ses est dÃ©sormais Ã©vitÃ©e par `condense()` durci ; le risque rÃ©siduel est l'origine mÃªme du contenu. Recommandation : conserver la revue humaine du diff gÃ©nÃ©rÃ©.
+- FAIBLE 08 (reconduit) â€” `@playwright/mcp@latest` dans `.opencode/opencode.json` n'est pas Ã©pinglÃ© Ã  une version prÃ©cise ; attÃ©nuÃ© par `playwright_*`: deny et par le caractÃ¨re local/dev.
+- FAIBLE 09 (rÃ©siduel) â€” HygiÃ¨ne de dÃ©pÃ´t : `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore` (risque de commit accidentel). Les autres points (Â§4 `AGENTS.md`, `design_required`, `playwright_available`, clÃ© `designer`) sont dÃ©sormais corrigÃ©s.
+- Corrections vÃ©rifiÃ©es et retirÃ©es ce tour : FAIBLE 07 (en-tÃªte du sync alignÃ©), FAIBLE 04 partiel (`execCommand` supprimÃ©, clÃ©s des points stabilisÃ©es), FAIBLE 06 partiel (condense durci), FAIBLE 09 partiel (configuration et `AGENTS.md` alignÃ©s). L'ancien FAIBLE 09 sur les `subprocess` Python locaux reste sans objet (fichiers retirÃ©s du dÃ©pÃ´t).
+
+Corrections recommandÃ©es (non bloquantes) :
+- FAIBLE 01 : maintenir le champ `liens` en saisie manuelle relue ou valider le schÃ©ma d'URL (`https:`, hÃ´te `github.com`) avant injection dans `href`.
+- FAIBLE 02 : documenter les en-tÃªtes servis par GitHub Pages et, si possible, ajouter une CSP restrictive.
+- FAIBLE 03 : auto-hÃ©berger les polices si la contrainte vie privÃ©e se durcit.
+- FAIBLE 04 : remplacer `key={lien.href}` par une clÃ© composite stable.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA, avec commentaire de version.
+- FAIBLE 06 : conserver la revue humaine du diff gÃ©nÃ©rÃ© avant publication ; tout futur champ d'URL gÃ©nÃ©rÃ© devra repasser l'audit.
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise.
+- FAIBLE 09 : complÃ©ter `.gitignore` avec `.opencode/backup/`, `.opencode/__pycache__/`, `.env*`.
+- Maintenir `rel="noreferrer noopener"` sur tout lien externe et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur le diff courant (`sync-noyau.cjs`, `CopierCommande.tsx`, `Versions.tsx`, `AGENTS.md`, `.opencode/sayrhazi.yaml`) et le composant backend, sans rejouement de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan de vulnÃ©rabilitÃ©s ; verts antÃ©rieurs admis par proportionnalitÃ©.
+- `node_modules/` et `dist/` non auditÃ©s exhaustivement ; veille CVE des dÃ©pendances transitives non rejouÃ©e.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude des versions 0.17.0 Ã  0.17.3 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu rÃ©el rÃ©servÃ© Ã  Zawadi.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; aucun changement backend dÃ©clarÃ© depuis sa production, les corrections du sync Ã©tant appliquÃ©es dans l'arbre de travail.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review qualitÃ© des corrections appliquÃ©es (sync, copie, clÃ©s de liste, configuration).
+- Zawadi : QA rÃ©elle 0.17.3 aprÃ¨s rechargement du serveur.
+- Lawibrahim : archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE rÃ©siduelles Ã  la prochaine retouche ; aucun blocage sÃ©curitÃ©.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+
+
+## Archivé le 2026-12-01T08:39:58+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-12-01T08:39:58+00:00)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-11-29T13:15:35+00:00"
+summary: RÃ©-audit backend FEATURE-003 aprÃ¨s durcissement du sync et retrait des API dÃ©prÃ©ciÃ©es : corrections appliquÃ©es vÃ©rifiÃ©es, aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-11-29T13:15:35+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-24T12:06:30+00:00 (Bamse, build-back) ; Ã©tat de travail courant au 2026-11-29T13:14 (server reconcile 16bb063 ; noyau 0.17.3, workflow.version 0.17.3)
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-11-29T13:15:35+00:00
+RÃ©sumÃ© (summary) : RÃ©-audit backend FEATURE-003 aprÃ¨s durcissement du sync et retrait des API dÃ©prÃ©ciÃ©es : corrections appliquÃ©es vÃ©rifiÃ©es, aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true`). Le fichier porte dÃ©sormais `workflow.version: "0.17.3"`, `design_required: false`, `playwright_available: true` et la clÃ© `designer` a Ã©tÃ© retirÃ©e au profit de `builder-front`/`builder-back`.
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back), dÃ©clencheur de l'Ã©tape sÃ©curitÃ© dans `.opencode/workflow.yaml`.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-11-29T12:59:34+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement.
+- Acquis des autres agents, non revÃ©rifiÃ©s : `backend.txt` TERMINÃ‰ (Bamse, 12:06:30).
+- Changement d'Ã©tat depuis le dernier audit : `git diff` ciblÃ© montre des modifications supplÃ©mentaires sur `scripts/sync-noyau.cjs`, `src/components/CopierCommande.tsx`, `src/pages/Versions.tsx`, `AGENTS.md` et `.opencode/sayrhazi.yaml`, correspondant Ã  l'application de plusieurs recommandations FAIBLE. Aucun nouveau rapport d'implÃ©mentation backend n'a Ã©tÃ© produit ; `backend.txt` reste inchangÃ©.
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003 et surface liÃ©e) :
+- `scripts/sync-noyau.cjs` : en-tÃªte alignÃ© sur l'exÃ©cution rÃ©elle ; `condense()` durci (Ã©quilibre des parenthÃ¨ses et des guillemets Â« Â», repli balancing avant troncature MAX_POINT) ; `blocsCommits()` Ã©tendu pour prÃ©server le champ `liens` des entrÃ©es committÃ©es ; aucun changement du flux rÃ©seau (RAW_BASE figÃ©, TIMEOUT_MS 15000, parsing texte seul, repli committÃ©, sortie 0).
+- `src/components/CopierCommande.tsx` : suppression du repli `document.execCommand("copy")`, remplacÃ© par un `window.alert` invitant Ã  la copie manuelle ; aucun DOM injectÃ©, aucune valeur construite depuis une entrÃ©e utilisateur.
+- `src/pages/Versions.tsx` : clÃ©s de liste des points remplacÃ©es par `${version}-${index}` ; le rendu des `liens` reste inchangÃ© (`href={lien.href}`, `key={lien.href}`, `rel="noreferrer noopener"`).
+- `AGENTS.md` Â§4 complÃ©tÃ© (stack, commandes, rÃ¨gles de liens externes, absence d'appel rÃ©seau au runtime).
+- Configuration et contenu dÃ©jÃ  auditÃ©s au tour prÃ©cÃ©dent (noyau 0.17.3, OG `og:url`/`og:image`, sections RÃ´les/ModÃ¨les/Installation, suppression du runtime Python local) non relus intÃ©gralement.
+
+VÃ©rifications effectuÃ©es :
+1. Flux rÃ©seau backend : inchangÃ©. `fetchText` utilise `fetch` avec `AbortController` et `TIMEOUT_MS` 15 000 ; `RAW_BASE` reste `https://raw.githubusercontent.com/sayrhazi/sayrhazi/main`, sans authentification ni token ; `SAYRHAZI_CORE_DIR` reste une lecture locale optionnelle de `package.json`/`CHANGELOG.md`. Aucune exÃ©cution de contenu distant, aucune Ã©criture hors `src/data/site.ts` et `src/data/versions.ts`, sortie 0 avec repli sur les fichiers committÃ©s.
+2. Durcissement de `condense()` : `equilibre()` vÃ©rifie dÃ©sormais l'Ã©quilibre des parenthÃ¨ses ET des guillemets franÃ§ais ; `couper()` recherche le premier sÃ©parateur Ã©quilibrÃ© en avanÃ§ant ; le repli de troncature Ã  `MAX_POINT` recule jusqu'Ã  un point d'Ã©quilibre. Les boucles (`while`) bornent leur index et ne peuvent pas tourner indÃ©finiment. Aucune nouvelle expression rÃ©guliÃ¨re dangereuse, aucune exÃ©cution de code.
+3. PrÃ©servation du champ `liens` par `blocsCommits()` : la nouvelle expression capture le bloc `liens` des entrÃ©es dÃ©jÃ  committÃ©es et le rÃ©insÃ¨re tel quel lors d'une rÃ©gÃ©nÃ©ration. Ce contenu provient du fichier local `versions.ts` (statique), jamais du `CHANGELOG.md` distant. Aucun nouveau vecteur d'injection d'URL. Les entrÃ©es gÃ©nÃ©rÃ©es depuis le rÃ©seau restent limitÃ©es Ã  `version`, `date` et `points`.
+4. Injections / XSS : recherche ciblÃ©e dans `src/` sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `javascript:`, `data:`, `blob:` : aucun rÃ©sultat. Le `window.alert` ajoutÃ© affiche un message littÃ©ral ; les points et `lien.nom` restent des nÅ“uds texte Ã©chappÃ©s par React.
+5. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es : aucun secret rÃ©el ; faux positifs documentaires connus uniquement (`context_tokens`, `id-token: write`).
+6. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement : absents du site publiÃ© ; aucun appel rÃ©seau au runtime. CORS sans objet.
+7. DÃ©pendances et supply-chain : aucun changement de `package.json` ni de `yarn.lock` ; zÃ©ro dÃ©pendance ajoutÃ©e ; versions figÃ©es.
+8. Fichiers servis et en-tÃªtes : seuls les deux SVG de `public/` sont servis ; `.opencode/` et `scripts/` exclus de `dist/`. Aucun en-tÃªte de sÃ©curitÃ© versionnÃ©, protection dÃ©lÃ©guÃ©e Ã  GitHub Pages.
+9. Configuration : `design_required: false` et `playwright_available: true` alignÃ©s avec le plan et la QA rÃ©elle ; `AGENTS.md` Â§4 complÃ©tÃ© ; absence de secret dans `.opencode/backup/`.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©.
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” Le champ `liens` est rendu par `href={lien.href}` dans `Versions.tsx` sans contrÃ´le de schÃ©ma. Valeurs actuelles statiques et sÃ»res ; le sync ne les alimente pas. Recommandation Ã  Ali : conserver la saisie manuelle relue ou filtrer explicitement le protocole (`https:`) et l'hÃ´te (`github.com`) avant rendu.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s : ni CSP, ni `X-Content-Type-Options`, ni `Referrer-Policy`, ni HSTS ; protection rÃ©elle dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+- FAIBLE 03 (reconduit) â€” Tiers vie privÃ©e inchangÃ© : feuilles Google Fonts chargÃ©es en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI possible.
+- FAIBLE 04 (rÃ©siduel) â€” ClÃ©s de liste `key={lien.href}` conservÃ©es pour les liens ; les clÃ©s des points ont Ã©tÃ© corrigÃ©es et `document.execCommand("copy")` supprimÃ©. Risque rÃ©siduel uniquement si deux liens partagent la mÃªme URL. Recommandation Ã  Ali : clÃ© composite `${version}-${index}`.
+- FAIBLE 05 (reconduit) â€” Actions du workflow Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
+- FAIBLE 06 (rÃ©siduel) â€” IntÃ©gritÃ© du contenu distant confiÃ©e au TLS et Ã  la revue du diff : le `CHANGELOG.md` amont condensÃ© est publiÃ© au build/dev suivant ; une compromission amont s'Ã©crirait en texte jamais exÃ©cutÃ©. La troncature Ã  l'intÃ©rieur d'une citation ou de parenthÃ¨ses est dÃ©sormais Ã©vitÃ©e par `condense()` durci ; le risque rÃ©siduel est l'origine mÃªme du contenu. Recommandation : conserver la revue humaine du diff gÃ©nÃ©rÃ©.
+- FAIBLE 08 (reconduit) â€” `@playwright/mcp@latest` dans `.opencode/opencode.json` n'est pas Ã©pinglÃ© Ã  une version prÃ©cise ; attÃ©nuÃ© par `playwright_*`: deny et par le caractÃ¨re local/dev.
+- FAIBLE 09 (rÃ©siduel) â€” HygiÃ¨ne de dÃ©pÃ´t : `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore` (risque de commit accidentel). Les autres points (Â§4 `AGENTS.md`, `design_required`, `playwright_available`, clÃ© `designer`) sont dÃ©sormais corrigÃ©s.
+- Corrections vÃ©rifiÃ©es et retirÃ©es ce tour : FAIBLE 07 (en-tÃªte du sync alignÃ©), FAIBLE 04 partiel (`execCommand` supprimÃ©, clÃ©s des points stabilisÃ©es), FAIBLE 06 partiel (condense durci), FAIBLE 09 partiel (configuration et `AGENTS.md` alignÃ©s). L'ancien FAIBLE 09 sur les `subprocess` Python locaux reste sans objet (fichiers retirÃ©s du dÃ©pÃ´t).
+
+Corrections recommandÃ©es (non bloquantes) :
+- FAIBLE 01 : maintenir le champ `liens` en saisie manuelle relue ou valider le schÃ©ma d'URL (`https:`, hÃ´te `github.com`) avant injection dans `href`.
+- FAIBLE 02 : documenter les en-tÃªtes servis par GitHub Pages et, si possible, ajouter une CSP restrictive.
+- FAIBLE 03 : auto-hÃ©berger les polices si la contrainte vie privÃ©e se durcit.
+- FAIBLE 04 : remplacer `key={lien.href}` par une clÃ© composite stable.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA, avec commentaire de version.
+- FAIBLE 06 : conserver la revue humaine du diff gÃ©nÃ©rÃ© avant publication ; tout futur champ d'URL gÃ©nÃ©rÃ© devra repasser l'audit.
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise.
+- FAIBLE 09 : complÃ©ter `.gitignore` avec `.opencode/backup/`, `.opencode/__pycache__/`, `.env*`.
+- Maintenir `rel="noreferrer noopener"` sur tout lien externe et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur le diff courant (`sync-noyau.cjs`, `CopierCommande.tsx`, `Versions.tsx`, `AGENTS.md`, `.opencode/sayrhazi.yaml`) et le composant backend, sans rejouement de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan de vulnÃ©rabilitÃ©s ; verts antÃ©rieurs admis par proportionnalitÃ©.
+- `node_modules/` et `dist/` non auditÃ©s exhaustivement ; veille CVE des dÃ©pendances transitives non rejouÃ©e.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude des versions 0.17.0 Ã  0.17.3 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu rÃ©el rÃ©servÃ© Ã  Zawadi.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; aucun changement backend dÃ©clarÃ© depuis sa production, les corrections du sync Ã©tant appliquÃ©es dans l'arbre de travail.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review qualitÃ© des corrections appliquÃ©es (sync, copie, clÃ©s de liste, configuration).
+- Zawadi : QA rÃ©elle 0.17.3 aprÃ¨s rechargement du serveur.
+- Lawibrahim : archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE rÃ©siduelles Ã  la prochaine retouche ; aucun blocage sÃ©curitÃ©.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+
+
+## Archivé le 2026-12-01T09:52:21+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-12-01T09:52:21+00:00, sans changement de contenu source)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-12-01T08:39:58+00:00"
+summary: Re-audit backend FEATURE-003 sur backend.txt rÃ©gÃ©nÃ©rÃ© (0.17.3, 13:33:41) et surface corrigÃ©e du 13:12 au 13:14 : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-12-01T08:39:58+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-29T13:33:41+00:00 (build-back, rÃ©gÃ©nÃ©rÃ© sur 0.17.3) ; surface corrigÃ©e du 2026-11-29T13:12 au 13:14 ; noyau 0.17.3 du 2026-11-28
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-12-01T08:39:58+00:00
+RÃ©sumÃ© (summary) : Re-audit backend FEATURE-003 sur backend.txt rÃ©gÃ©nÃ©rÃ© (0.17.3, 13:33:41) et surface corrigÃ©e du 13:12 au 13:14 : aucune surface d'attaque exploitable, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true` ; workflow.version 0.17.3 ; design_required false ; playwright_available true).
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back), dÃ©clencheur de l'Ã©tape sÃ©curitÃ© dans `.opencode/workflow.yaml`.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-11-29T13:15:35+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement.
+- Acquis des autres agents, non revÃ©rifiÃ©s : `backend.txt` TERMINÃ‰ (13:33:41), `frontend.txt` VALIDÃ‰ (13:13:46), `review.txt` VALIDÃ‰ AVEC RÃ‰SERVES (13:17:39), `qa.txt` VALIDÃ‰ AVEC RÃ‰SERVES (12:53:30). Hadji demande explicitement un re-audit de la surface corrigÃ©e du 13:12 au 13:14 : le prÃ©sent rapport y rÃ©pond.
+- Changement depuis le dernier audit : `backend.txt` a Ã©tÃ© rÃ©gÃ©nÃ©rÃ© sur 0.17.3 avec l'Ã©tat corrigÃ© du sync. Le code source backend n'a pas Ã©voluÃ© depuis la vÃ©rification du 2026-11-29T13:14:36+00:00 ; seul le rapport d'implÃ©mentation a Ã©tÃ© alignÃ©.
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003 et surface liÃ©e) :
+- `scripts/sync-noyau.cjs` : composant backend unique, exÃ©cutÃ© par `predev`, `prebuild` et `sync`. En-tÃªte alignÃ©, `blocsCommits()` Ã©tendu pour prÃ©server `liens`, `condense()` durci (Ã©quilibre parenthÃ¨ses/guillemets, repli avant troncature), `RAW_BASE` figÃ© sur `sayrhazi/sayrhazi`, `TIMEOUT_MS` 15000, `MAX_POINT` 240, `fetchText` avec `AbortController`, parsing texte seul, Ã©critures limitÃ©es Ã  `site.ts` et `versions.ts`, sortie 0 avec repli committÃ©.
+- `package.json`, `.github/workflows/pages.yml`, `vite.config.ts`, `public/*.svg`, `index.html`, `src/data/*`, `src/pages/*`, `src/components/CopierCommande.tsx` : surface dÃ©jÃ  inspectÃ©e aux tours prÃ©cÃ©dents, non relue intÃ©gralement faute de changement.
+- Configuration `.opencode/` restante (`opencode.json`, `workflow.yaml`, `models.yaml`, fiches agent, sauvegardes) : aucun secret dÃ©tectÃ© ; runtime Python local retirÃ© du dÃ©pÃ´t.
+
+VÃ©rifications effectuÃ©es :
+1. TraÃ§abilitÃ© backend : `backend.txt` rÃ©gÃ©nÃ©rÃ© porte `task_id` FEATURE-003, `status` TERMINÃ‰, `completed_at` 13:33:41, version 0.17.3, et consigne les corrections dÃ©jÃ  vÃ©rifiÃ©es (blocsCommits, condense, en-tÃªte). Aucun nouveau code backend dÃ©clarÃ© ni appliquÃ© depuis le tour du 13:14.
+2. Flux rÃ©seau : inchangÃ© et sÃ»r â€” `fetch` avec `AbortController` et timeout 15 s, URL fixe `raw.githubusercontent.com/sayrhazi/sayrhazi/main`, aucun token, aucun contenu distant exÃ©cutÃ©, repli sur les fichiers committÃ©s, sortie 0.
+3. Durcissement de `condense()` : frontiÃ¨res de coupure Ã©quilibrÃ©es (parenthÃ¨ses et guillemets Â« Â»), boucles bornÃ©es, rÃ©insertion du champ `liens` depuis le fichier local committÃ© uniquement. Aucune URL issue du rÃ©seau n'est Ã©crite dans un attribut `href` ; les entrÃ©es gÃ©nÃ©rÃ©es restent limitÃ©es Ã  `version`, `date`, `points`.
+4. Cas pathologique signalÃ© par Hadji : si aucune frontiÃ¨re Ã©quilibrÃ©e n'existe avant 240 caractÃ¨res, le repli peut laisser un guillemet orphelin. Impact limitÃ© au contenu Ã©ditorial futur, jamais Ã  l'exÃ©cution (FAIBLE rÃ©siduel).
+5. Injections / XSS : recherche ciblÃ©e sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `javascript:`, `data:`, `blob:` dans `src/` : aucun rÃ©sultat. Contenu ajoutÃ© rendu en nÅ“uds texte Ã©chappÃ©s par React ; `window.alert` Ã  message littÃ©ral dans `CopierCommande.tsx`.
+6. Liens externes : URL littÃ©rales GitHub avec `rel="noreferrer noopener"` ; champ `liens` saisi manuellement, non alimentÃ© par le sync.
+7. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es : aucun secret rÃ©el ; faux positifs documentaires connus uniquement.
+8. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement, appel rÃ©seau au runtime : absents du site publiÃ© ; CORS sans objet.
+9. DÃ©pendances : aucun changement de `package.json`/`yarn.lock` ; versions figÃ©es. Fichiers servis : deux SVG locaux vÃ©rifiÃ©s ; `.opencode/` et `scripts/` exclus de `dist/`.
+10. En-tÃªtes HTTP : aucun en-tÃªte versionnÃ© ; protection dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©. La rÃ©serve de traÃ§abilitÃ© MOYENNE de Hadji sur les audits antÃ©rieurs est levÃ©e par le prÃ©sent re-audit.
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” `href={lien.href}` dans `Versions.tsx` sans contrÃ´le de schÃ©ma ; valeurs statiques et sÃ»res, sync non alimentÃ© en URL. Recommandation : conserver la saisie manuelle relue ou filtrer `https:` et l'hÃ´te `github.com`.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s (CSP, `X-Content-Type-Options`, `Referrer-Policy`, HSTS), dÃ©lÃ©guÃ©s Ã  GitHub Pages.
+- FAIBLE 03 (reconduit) â€” Google Fonts chargÃ© en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI.
+- FAIBLE 04 (rÃ©siduel) â€” `key={lien.href}` conservÃ© pour les liens ; les clÃ©s des points et `execCommand` sont corrigÃ©s. Recommandation : clÃ© composite `${version}-${index}`.
+- FAIBLE 05 (reconduit) â€” Actions Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
+- FAIBLE 06 (rÃ©siduel) â€” Origine du contenu distant : `CHANGELOG.md` amont condensÃ© publiÃ© au build/dev aprÃ¨s revue du diff ; texte jamais exÃ©cutÃ©. Recommandation : maintenir la revue humaine et le sync strictement textuel.
+- FAIBLE 06b (rÃ©siduel, signalÃ© par Hadji) â€” `condense()` peut laisser un guillemet orphelin si aucune frontiÃ¨re Ã©quilibrÃ©e n'existe avant `MAX_POINT` ; impact Ã©ditorial uniquement. Recommandation : allonger la limite ou tronquer aprÃ¨s le dernier guillemet fermÃ©.
+- FAIBLE 08 (reconduit) â€” `@playwright/mcp@latest` non Ã©pinglÃ© dans `.opencode/opencode.json`, attÃ©nuÃ© par `playwright_*`: deny et usage local.
+- FAIBLE 09 (rÃ©siduel) â€” `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore` ; risque de commit accidentel d'artefacts locaux.
+
+Corrections recommandÃ©es (non bloquantes) :
+- FAIBLE 01 : valider le schÃ©ma d'URL avant injection dans `href` si une gÃ©nÃ©ration automatique est envisagÃ©e.
+- FAIBLE 02 : documenter les en-tÃªtes servis par GitHub Pages et ajouter une CSP restrictive si possible.
+- FAIBLE 03 : auto-hÃ©berger les polices si la contrainte vie privÃ©e se durcit.
+- FAIBLE 04 : remplacer `key={lien.href}` par une clÃ© composite stable.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA avec commentaire de version.
+- FAIBLE 06 / 06b : conserver la revue humaine du diff et, pour le cas pathologique, allonger la limite de condensation ou tronquer aprÃ¨s le dernier guillemet fermÃ©.
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise.
+- FAIBLE 09 : complÃ©ter `.gitignore` (`.opencode/backup/`, `.opencode/__pycache__/`, `.env*`).
+- Maintenir `rel="noreferrer noopener"` sur tout lien externe et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur `backend.txt`, le composant backend `sync-noyau.cjs` et la surface corrigÃ©e dÃ©jÃ  vÃ©rifiÃ©e le 13:14 ; aucun rejeu de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan CVE (verts antÃ©rieurs admis par proportionnalitÃ©).
+- `node_modules/` et `dist/` non auditÃ©s exhaustivement ; veille CVE des dÃ©pendances transitives non rejouÃ©e.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude des versions 0.17.0 Ã  0.17.3 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu rÃ©el 0.17.3 rÃ©servÃ© Ã  Zawadi.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; la rÃ©gÃ©nÃ©ration du rapport n'apporte pas de nouveau code Ã  auditer.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review de la traÃ§abilitÃ© backend dÃ©sormais alignÃ©e.
+- Zawadi : QA rÃ©elle 0.17.3 aprÃ¨s rechargement du serveur.
+- Lawibrahim : archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE rÃ©siduelles Ã  la prochaine retouche ; aucun blocage sÃ©curitÃ©.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+
+
+## Archivé le 2026-12-01T10:25:48+00:00 (remplacé par l'audit backend FEATURE-003 du 2026-12-01T10:25:48+00:00)
+
+task_id: FEATURE-003
+agent: security
+status: VALIDÃ‰ AVEC RÃ‰SERVES
+completed_at: "2026-12-01T09:52:21+00:00"
+summary: Audit backend FEATURE-003 reconduit sans changement de contenu depuis le 08:39:58 : surface corrigÃ©e 0.17.3 sÃ»re, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+---
+Date systÃ¨me rÃ©elle : 2026-12-01T09:52:21+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Version auditÃ©e : backend.txt TERMINÃ‰ du 2026-11-29T13:33:41+00:00 (build-back, rÃ©gÃ©nÃ©rÃ© sur 0.17.3) ; Ã©tat source inchangÃ© depuis l'audit du 2026-12-01T08:39:58+00:00
+Auteur : Hifadhui (agent : security, rÃ´le stable, nom d'affichage Hifadhui)
+Horodatage completed_at : 2026-12-01T09:52:21+00:00
+RÃ©sumÃ© (summary) : Audit backend FEATURE-003 reconduit sans changement de contenu depuis le 08:39:58 : surface corrigÃ©e 0.17.3 sÃ»re, rÃ©serves d'hygiÃ¨ne rÃ©siduelles, verdict VALIDÃ‰ AVEC RÃ‰SERVES.
+
+Contexte et sources :
+- Configuration lue dans `.opencode/sayrhazi.yaml` (project.name `Sayrhazi-web`, seule source de vÃ©ritÃ© ; agents.security `Hifadhui` ; `security_audit_required_by_default: true` ; workflow.version 0.17.3 ; design_required false ; playwright_available true).
+- PÃ©rimÃ¨tre demandÃ© par l'ordonnanceur : vÃ©rification du travail rÃ©sumÃ© dans `.opencode/resume/backend.txt` (Bamse, build-back), dÃ©clencheur de l'Ã©tape sÃ©curitÃ© dans `.opencode/workflow.yaml`.
+- MÃ©moire : l'ancien `security.txt` VALIDÃ‰ AVEC RÃ‰SERVES du 2026-12-01T08:39:58+00:00 a Ã©tÃ© relu puis archivÃ© intÃ©gralement dans `.opencode/history/security-log.md` sous un en-tÃªte datÃ© avant remplacement.
+- ContrÃ´le de fraÃ®cheur : horodatages systÃ¨me relevÃ©s Ã  09:52:21 ; les fichiers clÃ©s (`backend.txt`, `sync-noyau.cjs`, `Versions.tsx`, `CopierCommande.tsx`, `sayrhazi.yaml`, `AGENTS.md`, `security.txt`) portent un mtime identique de 09:43:52, correspondant Ã  une touchÃ©e de masse sans changement de contenu. L'en-tÃªte de `backend.txt` reste Ã  13:33:41 et le `git diff --stat` des fichiers source reste identique Ã  l'Ã©tat auditÃ© au tour prÃ©cÃ©dent (34 fichiers, mÃªmes volumes). Aucun nouveau code backend Ã  auditer.
+- Acquis des autres agents, non revÃ©rifiÃ©s : `backend.txt` TERMINÃ‰ (13:33:41), `frontend.txt` VALIDÃ‰ (13:13:46), `review.txt` VALIDÃ‰ AVEC RÃ‰SERVES (13:17:39), `qa.txt` VALIDÃ‰ AVEC RÃ‰SERVES (12:53:30).
+
+PÃ©rimÃ¨tre auditÃ© (backend de FEATURE-003 et surface liÃ©e) :
+- `scripts/sync-noyau.cjs` : composant backend unique, exÃ©cutÃ© par `predev`, `prebuild` et `sync`. En-tÃªte alignÃ©, `blocsCommits()` Ã©tendu pour prÃ©server `liens`, `condense()` durci (Ã©quilibre parenthÃ¨ses/guillemets, repli avant troncature), `RAW_BASE` figÃ© sur `sayrhazi/sayrhazi`, `TIMEOUT_MS` 15000, `MAX_POINT` 240, `fetchText` avec `AbortController`, parsing texte seul, Ã©critures limitÃ©es Ã  `site.ts` et `versions.ts`, sortie 0 avec repli committÃ©.
+- `package.json`, `.github/workflows/pages.yml`, `vite.config.ts`, `public/*.svg`, `index.html`, `src/data/*`, `src/pages/*`, `src/components/CopierCommande.tsx` : surface inspectÃ©e aux tours prÃ©cÃ©dents, non relue intÃ©gralement faute de changement.
+- Configuration `.opencode/` restante (`opencode.json`, `workflow.yaml`, `models.yaml`, fiches agent, sauvegardes) : aucun secret dÃ©tectÃ© ; runtime Python local retirÃ© du dÃ©pÃ´t.
+
+VÃ©rifications effectuÃ©es :
+1. FraÃ®cheur : comparaison de l'en-tÃªte `backend.txt` et du `git diff --stat` avec l'Ã©tat auditÃ© au 08:39:58 â€” identiques. Les mtime uniformes Ã  09:43:52 n'ont pas modifiÃ© le contenu auditÃ©.
+2. Flux rÃ©seau : inchangÃ© et sÃ»r â€” `fetch` avec `AbortController` et timeout 15 s, URL fixe `raw.githubusercontent.com/sayrhazi/sayrhazi/main`, aucun token, aucun contenu distant exÃ©cutÃ©, repli sur les fichiers committÃ©s, sortie 0.
+3. Durcissement de `condense()` : frontiÃ¨res de coupure Ã©quilibrÃ©es (parenthÃ¨ses et guillemets Â« Â»), boucles bornÃ©es, rÃ©insertion du champ `liens` depuis le fichier local committÃ© uniquement. Aucune URL issue du rÃ©seau n'est Ã©crite dans un attribut `href`.
+4. Cas pathologique signalÃ© par Hadji : si aucune frontiÃ¨re Ã©quilibrÃ©e n'existe avant 240 caractÃ¨res, le repli peut laisser un guillemet orphelin ; impact Ã©ditorial uniquement, jamais d'exÃ©cution (FAIBLE rÃ©siduel).
+5. Injections / XSS : recherche ciblÃ©e sur `dangerouslySetInnerHTML`, `innerHTML`, `eval(`, `Function(`, `javascript:`, `data:`, `blob:` dans `src/` : aucun rÃ©sultat aux tours prÃ©cÃ©dents, reconduit sans changement de source. Contenu rendu en nÅ“uds texte Ã©chappÃ©s par React.
+6. Liens externes : URL littÃ©rales GitHub avec `rel="noreferrer noopener"` ; champ `liens` saisi manuellement, non alimentÃ© par le sync.
+7. Secrets : recherche sur `VITE_`, `api_key`, `secret`, `token`, `password`, `Bearer`, `ghp_`, `github_pat_`, `sk-`, `AKIA` et clÃ©s privÃ©es : aucun secret rÃ©el ; faux positifs documentaires connus uniquement.
+8. Authentification, sessions, cookies, stockage local, formulaires, tÃ©lÃ©versement, appel rÃ©seau au runtime : absents du site publiÃ© ; CORS sans objet.
+9. DÃ©pendances : aucun changement de `package.json`/`yarn.lock` ; versions figÃ©es. Fichiers servis : deux SVG locaux vÃ©rifiÃ©s ; `.opencode/` et `scripts/` exclus de `dist/`.
+10. En-tÃªtes HTTP : aucun en-tÃªte versionnÃ© ; protection dÃ©lÃ©guÃ©e Ã  GitHub Pages, non vÃ©rifiable ici.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE au sens sÃ©curitÃ©.
+- FAIBLE 01 (reconduit, prÃ©ventif) â€” `href={lien.href}` dans `Versions.tsx` sans contrÃ´le de schÃ©ma ; valeurs statiques et sÃ»res, sync non alimentÃ© en URL. Recommandation : conserver la saisie manuelle relue ou filtrer `https:` et l'hÃ´te `github.com`.
+- FAIBLE 02 (reconduit) â€” En-tÃªtes de sÃ©curitÃ© non versionnÃ©s (CSP, `X-Content-Type-Options`, `Referrer-Policy`, HSTS), dÃ©lÃ©guÃ©s Ã  GitHub Pages.
+- FAIBLE 03 (reconduit) â€” Google Fonts chargÃ© en ressource tierce avec `preconnect`, sans auto-hÃ©bergement ni SRI.
+- FAIBLE 04 (rÃ©siduel) â€” `key={lien.href}` conservÃ© pour les liens ; les clÃ©s des points et `execCommand` sont corrigÃ©s. Recommandation : clÃ© composite `${version}-${index}`.
+- FAIBLE 05 (reconduit) â€” Actions Pages Ã©pinglÃ©es aux tags majeurs sans SHA (`checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
+- FAIBLE 06 (rÃ©siduel) â€” Origine du contenu distant : `CHANGELOG.md` amont condensÃ© publiÃ© au build/dev aprÃ¨s revue du diff ; texte jamais exÃ©cutÃ©. Recommandation : maintenir la revue humaine et le sync strictement textuel.
+- FAIBLE 06b (rÃ©siduel) â€” `condense()` peut laisser un guillemet orphelin si aucune frontiÃ¨re Ã©quilibrÃ©e n'existe avant `MAX_POINT` ; impact Ã©ditorial uniquement.
+- FAIBLE 08 (reconduit) â€” `@playwright/mcp@latest` non Ã©pinglÃ© dans `.opencode/opencode.json`, attÃ©nuÃ© par `playwright_*`: deny et usage local.
+- FAIBLE 09 (rÃ©siduel) â€” `.opencode/backup/` et `.opencode/__pycache__/` non ignorÃ©s par `.gitignore` ; risque de commit accidentel d'artefacts locaux.
+
+Corrections recommandÃ©es (non bloquantes) :
+- FAIBLE 01 : valider le schÃ©ma d'URL avant injection dans `href` si une gÃ©nÃ©ration automatique est envisagÃ©e.
+- FAIBLE 02 : documenter les en-tÃªtes servis par GitHub Pages et ajouter une CSP restrictive si possible.
+- FAIBLE 03 : auto-hÃ©berger les polices si la contrainte vie privÃ©e se durcit.
+- FAIBLE 04 : remplacer `key={lien.href}` par une clÃ© composite stable.
+- FAIBLE 05 : Ã©pingler les quatre actions Pages aux SHA avec commentaire de version.
+- FAIBLE 06 / 06b : conserver la revue humaine du diff et, pour le cas pathologique, allonger la limite de condensation ou tronquer aprÃ¨s le dernier guillemet fermÃ©.
+- FAIBLE 08 : Ã©pingler `@playwright/mcp` Ã  une version prÃ©cise.
+- FAIBLE 09 : complÃ©ter `.gitignore` (`.opencode/backup/`, `.opencode/__pycache__/`, `.env*`).
+- Maintenir `rel="noreferrer noopener"` sur tout lien externe et l'absence d'appel rÃ©seau au runtime.
+
+Limites :
+- Audit statique ciblÃ© sur `backend.txt`, le composant backend `sync-noyau.cjs` et la surface corrigÃ©e dÃ©jÃ  vÃ©rifiÃ©e ; aucun rejeu de `yarn lint`, `yarn build`, `yarn test`, mesure des contrastes ni scan CVE (verts antÃ©rieurs admis par proportionnalitÃ©, contenu inchangÃ©).
+- `node_modules/` et `dist/` non auditÃ©s exhaustivement ; veille CVE des dÃ©pendances transitives non rejouÃ©e.
+- `CHANGELOG.md` du noyau absent localement : l'exactitude des versions 0.17.0 Ã  0.17.3 n'a pas pu Ãªtre collationnÃ©e Ã  la source ; rÃ©servÃ©e Ã  Hadji et Lawibrahim.
+- Serveur de dÃ©veloppement non relancÃ©, aucune capture produite ; rendu rÃ©el 0.17.3 rÃ©servÃ© Ã  Zawadi.
+- Section backend de `backend.txt` (Bamse) auditionnÃ©e ; la touchÃ©e des fichiers Ã  09:43:52 n'apporte aucun changement de contenu.
+- Ni commit ni push effectuÃ©s ; mise en ligne Pages non observÃ©e localement.
+
+Suite :
+- Hadji : review de la traÃ§abilitÃ© backend alignÃ©e.
+- Zawadi : QA rÃ©elle 0.17.3 aprÃ¨s rechargement du serveur.
+- Lawibrahim : archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Ali et Bamse : appliquer les recommandations FAIBLE rÃ©siduelles Ã  la prochaine retouche ; aucun blocage sÃ©curitÃ©.
+- Gestionnaire : commit et push de la branche `sayrhazi-web` si la mise en ligne est voulue.
+
+Verdict du rÃ´le : VALIDÃ‰ AVEC RÃ‰SERVES.
+

@@ -25,13 +25,18 @@ export default function Versions() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
           <h2 id="titre-derniere" className="sr-only">Dernière version</h2>
           <article className="rounded-xl border border-white/20 bg-encre p-6 text-white sm:p-8" aria-label={`Version ${derniere.version}`}>
-            <p className="inline-block rounded border border-white/20 bg-encre px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-chartreuse">
-              Dernière version · {derniere.date}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="inline-block rounded border border-white/20 bg-encre px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-chartreuse">
+                Dernière version · {derniere.date}
+              </p>
+              <p className="inline-block rounded border border-chartreuse bg-encre px-2 py-1 font-mono text-[11px] uppercase tracking-widest text-chartreuse">
+                Nouveau
+              </p>
+            </div>
             <h3 className="mt-4 font-mono text-4xl font-bold text-chartreuse sm:text-5xl">{derniere.version}</h3>
             <ul className="mt-5 space-y-2 text-sm leading-relaxed sm:text-base">
-              {derniere.points.map((point) => (
-                <li key={point.slice(0, 32)} className="flex gap-2">
+              {derniere.points.map((point, index) => (
+                <li key={`${derniere.version}-${index}`} className="flex gap-2">
                   <span aria-hidden="true">—</span>
                   <span>{point}</span>
                 </li>
@@ -39,8 +44,8 @@ export default function Versions() {
             </ul>
             {derniere.liens && derniere.liens.length > 0 && (
               <ul className="mt-3 space-y-1 text-sm leading-relaxed">
-                {derniere.liens.map((lien) => (
-                  <li key={lien.href}>
+                {derniere.liens.map((lien, index) => (
+                  <li key={`${derniere.version}-lien-${index}`}>
                     <a
                       href={lien.href}
                       target="_blank"
@@ -66,8 +71,8 @@ export default function Versions() {
                   </span>
                 </div>
                 <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-white">
-                  {entree.points.map((point) => (
-                    <li key={point.slice(0, 32)} className="flex gap-2">
+                  {entree.points.map((point, index) => (
+                    <li key={`${entree.version}-${index}`} className="flex gap-2">
                       <span aria-hidden="true">—</span>
                       <span>{point}</span>
                     </li>
@@ -75,8 +80,8 @@ export default function Versions() {
                 </ul>
                 {entree.liens && entree.liens.length > 0 && (
                   <ul className="mt-3 space-y-1 text-sm leading-relaxed">
-                    {entree.liens.map((lien) => (
-                      <li key={lien.href}>
+                    {entree.liens.map((lien, index) => (
+                      <li key={`${entree.version}-lien-${index}`}>
                         <a
                           href={lien.href}
                           target="_blank"
