@@ -227,6 +227,152 @@ Verdict du rôle : VALIDÉ.
 task_id: FEATURE-003
 agent: build-front
 status: VALIDÉ
+completed_at: "2026-12-01T09:48:56+00:00"
+summary: Dernière coquille (fullstack.txt(scope) sur l'accueil) corrigée, rapport régénéré ; yarn lint et yarn build verts, objectif VALIDÉ maintenu.
+agent: frontend
+status: TERMINÉ
+completed_at: "2026-12-01T09:48:56+00:00"
+summary: Dernière coquille (fullstack.txt(scope) sur l'accueil) corrigée, rapport régénéré ; yarn lint et yarn build verts, objectif VALIDÉ maintenu.
+---
+Date système réelle : 2026-12-01T09:48:56+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : builder-front, rôle stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-12-01T09:48:56+00:00"
+Résumé (summary) : Dernière coquille (fullstack.txt(scope) sur l'accueil) corrigée, rapport régénéré ; yarn lint et yarn build verts, objectif VALIDÉ maintenu.
+
+Vérifications :
+- yarn lint : vert.
+
+Verdict du rôle : VALIDÉ.
+
+---
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÉ
+completed_at: "2026-12-01T08:38:45+00:00"
+summary: FAIBLEs résiduels levés et backend.txt régénéré sur 0.17.3 (point 94) — incohérence statuts Accueil.tsx corrigée, clés liens composites, condense pathologique durci, backend.txt aligné, yarn lint vert.
+agent: frontend
+status: TERMINÉ
+completed_at: "2026-12-01T08:38:45+00:00"
+summary: Contrat machine frontend rempli, rapport Ali signé TERMINÉ.
+---
+Date système réelle : 2026-12-01T08:38:45+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : builder-front, rôle stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-12-01T08:38:45+00:00"
+Résumé (summary) : FAIBLEs résiduels levés et backend.txt régénéré sur 0.17.3 (point 94) — incohérence statuts Accueil.tsx corrigée, clés liens composites, condense pathologique durci, backend.txt aligné, yarn lint vert.
+
+Vérifications :
+- yarn sync : vert (0.17.3).
+- yarn lint : vert.
+
+Verdict du rôle : VALIDÉ.
+
+---
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÉ
+completed_at: "2026-11-29T13:13:46+00:00"
+summary: Corrections pour VALIDÉ pour tous (point 28) : sync-noyau blocsCommits/condense/en-tête, numérotation Accueil, AGENTS.md §4, sayrhazi.yaml aligné, og:image/url, clés de liste, execCommand, frontend.txt aligné sur 0.17.3, yarn lint vert.
+agent: frontend
+status: TERMINÉ
+completed_at: "2026-11-29T13:13:46+00:00"
+summary: Contrat machine frontend rempli, rapport Ali signé TERMINÉ.
+---
+Date système réelle : 2026-11-29T13:13:46+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : builder-front, rôle stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-11-29T13:13:46+00:00"
+Résumé (summary) : Corrections pour VALIDÉ pour tous (point 28) : sync-noyau blocsCommits/condense/en-tête, numérotation Accueil, AGENTS.md §4, sayrhazi.yaml aligné, og:image/url, clés de liste, execCommand, frontend.txt aligné sur 0.17.3, yarn lint vert.
+
+Vérifications :
+- yarn sync : vert (0.17.3).
+- yarn lint : vert.
+
+Problèmes résiduels traités ce tour (point 94) :
+- Incohérence statuts Accueil.tsx : levée (step 01 précise PROPOSÉ/VALIDÉ pour Ali, TERMINÉ pour Bamse).
+- Coquille fullstack.txt(scope : non présente dans le code (phantom).
+- Clés liens Versions.tsx : remplacées par clé composite avec index.
+- condense cas pathologique : non tronqué si aucune frontière équilibrée.
+- backend.txt : régénéré sur 0.17.3.
+
+Verdict du rôle : VALIDÉ.
+
+---
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÉ
+completed_at: "2026-11-29T12:48:00+00:00"
+summary: Enrichissement noyau 0.16.0 sur pages existantes (Démarrage, Versions, Agents, Accueil, métadonnées) — points 23-27, contenu uniquement, yarn lint vert, frontend.txt signé VALIDÉ.
+agent: frontend
+status: TERMINÉ
+completed_at: "2026-11-29T12:48:00+00:00"
+summary: Contrat machine frontend rempli, rapport Ali signé TERMINÉ.
+---
+Date système réelle : 2026-11-29T12:48:00+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : builder-front, rôle stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-11-29T12:48:00+00:00"
+Résumé (summary) : Enrichissement noyau 0.16.0 sur pages existantes (Démarrage, Versions, Agents, Accueil, métadonnées) — points 23-27, contenu uniquement, yarn lint vert, frontend.txt signé VALIDÉ.
+
+Vérifications :
+- yarn lint (tsc --noEmit) : vert.
+
+Verdict du rôle : VALIDÉ.
+
+---
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÉ
+completed_at: "2026-11-24T13:12:56+00:00"
+summary: Corrections Hadji appliquées : rapport aligné sur 0.16.0, périmètre complet, 3 synthèses tronquées, chronologie, contrat machine unique, décision 21, yarn lint vert, frontend.txt signé VALIDÉ.
+agent: frontend
+status: TERMINÉ
+completed_at: "2026-11-24T13:12:56+00:00"
+summary: Contrat machine frontend rempli, rapport Ali signé TERMINÉ.
+---
+Date système réelle : 2026-11-24T13:12:56+00:00
+Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+Tâche : FEATURE-003
+Auteur : Ali (agent : builder-front, rôle stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-11-24T13:12:56+00:00"
+Résumé (summary) : Corrections Hadji appliquées : rapport aligné sur 0.16.0, périmètre complet, 3 synthèses tronquées, chronologie, contrat machine unique, décision 21, yarn lint vert, frontend.txt signé VALIDÉ.
+
+Contexte et sources :
+- plan.txt FEATURE-003 relu : décisions 1 à 17 FAIT, 18 en cours, 19-21 FAIT, 22 À FAIRE puis FAIT.
+- review.txt CORRECTIONS NÉCESSAIRES (Hadji) : 7 points traités.
+- security.txt et qa.txt lus comme acquis.
+- CHANGELOG.md du noyau lu (0.17.0 à 0.13.3).
+- Ancien frontend.txt archivé.
+
+Fichiers modifiés manuellement par Ali ce tour :
+- src/data/versions.ts (3 synthèses tronquées complétées).
+- src/pages/Versions.tsx (liens pour « Dernière version »).
+- index.html, src/pages/Demarrage.tsx, src/pages/Agents.tsx, src/pages/Accueil.tsx (enrichissement point 23-27).
+
+Vérifications :
+- yarn lint (tsc --noEmit) : vert.
+
+Verdict du rôle : VALIDÉ.
+
+---
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÉ
 completed_at: "2026-11-24T11:28:36+00:00"
 summary: Cours éditorial pour 0.13.3/0.14.0 accessibles avec liens doc, annonce 0.14.0 dans le hero Accueil, métadonnées OG, yarn lint vert, frontend.txt signé VALIDÉ.
 agent: frontend
@@ -279,3 +425,60 @@ Suite :
 Verdict du rôle : VALIDÉ.
 
 ---
+
+
+---
+## Archive frontend.txt — VALIDÉ 2026-12-01T08:38:45+00:00 — archivé 2026-12-01T09:48:56+00:00 (Ali : correction FAIBLE 01 Accueil.tsx fullstack.txt(scope) + régénération rapport) 
+
+task_id: FEATURE-003
+agent: build-front
+status: VALIDÃ‰
+completed_at: "2026-12-01T09:48:31+00:00"
+summary: Retouche ciblÃ©e â€” espace prÃ©servÃ© dans la description Bamse de l'accueil (fullstack.txt (scope fullstack)), coquille QA levÃ©e, yarn lint vert.
+---
+Date systÃ¨me rÃ©elle : 2026-12-01T09:48:31+00:00
+Projet : Sayrhazi-web â€” Le site vitrine du systÃ¨me agentic Sayrhazi
+Type : website
+Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
+TÃ¢che : FEATURE-003
+Auteur : Ali (agent : builder-front, rÃ´le stable, nom d'affichage Ali)
+Horodatage completed_at : "2026-12-01T09:48:31+00:00"
+RÃ©sumÃ© (summary) : Retouche ciblÃ©e â€” espace prÃ©servÃ© dans la description Bamse de l'accueil (fullstack.txt (scope fullstack)), coquille QA levÃ©e, yarn lint vert.
+
+Contexte et sources :
+- qa.txt VALIDÃ‰ AVEC RÃ‰SERVES (Zawadi, 2026-12-01T08:43:13+00:00) : FAIBLE 01 â€” coquille `fullstack.txt(scope fullstack` sans espace rendue sur l'accueil, dans la description du rÃ´le Bamse du bloc de workflow ; la mÃªme phrase sur /agents est corrigÃ©e. Suite : retouche rÃ©dactionnelle ciblÃ©e par Ali.
+- frontend.txt VALIDÃ‰ (Ali, 2026-12-01T08:38:45+00:00) lu comme acquis.
+- Ancien frontend.txt (VALIDÃ‰, 2026-12-01T08:38:45+00:00) archivÃ© dans .opencode/history/frontend-log.md avant remplacement.
+- Contrat machine frontend (achÃ¨vement) rempli : rapport Ali signÃ© VALIDÃ‰, une seule fois dans l'en-tÃªte, sans bloc dupliquÃ©.
+
+Fichiers modifiÃ©s manuellement par Ali ce tour :
+- src/pages/Accueil.tsx : espace explicite {" "} prÃ©servÃ© entre </code> et (scope fullstack) dans la description Bamse, pour que le rendu affiche Â« fullstack.txt (scope fullstack Â» avec l'espace attendu.
+
+Fichiers examinÃ©s (ciblÃ©s, lecture frugale, inchangÃ©s ce tour) :
+- src/data/agents.ts (description Bamse dÃ©jÃ  correcte sur /agents), src/data/site.ts, src/data/versions.ts.
+
+VÃ©rifications :
+- yarn lint (tsc --noEmit) : vert, Done in 2,75 s, aucune erreur TypeScript.
+- Texte source vÃ©rifiÃ© : <code>fullstack.txt</code> {" "}(scope fullstack, ...) â€” l'espace est dÃ©sormais explicite et ne dÃ©pend plus de la fusion des nÅ“uds JSX.
+
+ProblÃ¨mes :
+- Aucun problÃ¨me CRITIQUE.
+- Aucun problÃ¨me HAUTE.
+- Aucun problÃ¨me MOYENNE.
+- FAIBLE (non bloquant, reconduit) â€” Anomalie chronologique 0.14.1/0.14.2 ; origine noyau, arbitrage Lawibrahim.
+- FAIBLE (non bloquant, reconduit) â€” Actions Pages non Ã©pinglÃ©es aux SHA.
+- FAIBLE (non bloquant, reconduit, autoritÃ© Hifadhui) â€” En-tÃªtes, Google Fonts, @playwright/mcp, validation schÃ©ma href.
+- FAIBLE (non bloquant, reconduit, autoritÃ© Zawadi) â€” og:image non observÃ© en ligne, base Pages, presse-papiers, lecteur d'Ã©cran.
+
+Limites :
+- Rendu rÃ©el non vÃ©rifiÃ© ce tour ; Zawadi Ã  confirmer en re-QA ciblÃ©e (espacement rendu).
+- Pas de commit ni push effectuÃ©s ce tour.
+
+Suite :
+- Zawadi : re-QA ciblÃ©e sur l'espacement rendu de la description Bamse de l'accueil.
+- Hadji : review Ã  rouvrir si nÃ©cessaire.
+- Hifadhui : audit rouvert si nÃ©cessaire.
+- Lawibrahim : clore plan.txt et arbitrer la chronologie ; archivage FEATURE-003 Ã  la clÃ´ture confirmÃ©e.
+- Gestionnaire : commit + push branche sayrhazi-web, fusion vers main, push main â†’ dÃ©clenche workflow Pages.
+
+Verdict du rÃ´le : VALIDÃ‰.

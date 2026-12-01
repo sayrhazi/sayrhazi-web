@@ -71,6 +71,36 @@ export default function Demarrage() {
         </div>
       </section>
 
+      <section className="grille-pointee-sombre bg-encre" aria-labelledby="titre-installation">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+          <h2 id="titre-installation" className="text-3xl font-bold">Ce que fait l'installation</h2>
+          <ul className="mt-6 space-y-2 text-sm leading-relaxed text-white/85">
+            <li>Crée <code>.opencode/agent/</code>, <code>resume/</code>, <code>history/</code>, <code>features/</code>, <code>state/</code>, <code>backup/</code>, puis copie les six agents génériques et <code>models.yaml</code>.</li>
+            <li>Crée <code>AGENTS.md</code>, <code>sayrhazi.yaml</code> et <code>opencode.json</code> uniquement s'ils sont absents ; ne supprime ni ne remplace rapports, historiques, décisions ni configuration existants.</li>
+            <li>Synchronise aussi <code>~/.opencode/agent/</code> pour qu'OpenCode lise le <code>model:</code> de chaque agent au lancement.</li>
+            <li>Le runtime (watcher, serveur unifié, dashboard web) vit désormais dans le noyau installé : <code>sayrhazi server</code> le lance depuis le noyau avec le projet cible.</li>
+          </ul>
+          <h3 className="mt-8 text-xl font-bold">Mise à jour</h3>
+          <p className="mt-3 text-sm leading-relaxed text-white/85">
+            Quand le noyau évolue : <code>sayrhazi update</code> (ou <code>python cli/main.py update --project &lt;projet&gt;</code>). Réinstalle les agents, aligne la configuration, migre doucement les clés manquantes (backup horodaté), supprime les anciens fichiers runtime des versions précédentes, puis relance le check. Configuration, rapports, historiques, décisions, <code>models.yaml</code> et <code>AGENTS.md</code> ne sont jamais écrasés.
+          </p>
+          <h3 className="mt-8 text-xl font-bold">Contrôle dashboard</h3>
+          <p className="mt-3 text-sm leading-relaxed text-white/85">
+            <code>tunda sayrhazi</code> vérifie désormais aussi le dashboard : présence du registre <code>models.yaml</code> et du serveur dans le noyau installé, et nomme la commande d'installation adaptée à la plateforme.
+          </p>
+          <h3 className="mt-8 text-xl font-bold">Linux</h3>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-white/85">
+            <li>Utiliser <code>npm install -g sayrhazi</code>, pas <code>yarn add</code> (le binaire reste dans <code>node_modules/.bin</code>, hors du PATH).</li>
+            <li>Sous Linux, seuls les commandes du binaire npm sont nécessaires ; pas de collision avec les commandes système <code>info</code> ou <code>update</code>.</li>
+            <li><code>textual</code> s'installe dans un venv dédié (PEP 668) si besoin ; <code>sayrhazi server</code> ne dépend plus de <code>textual</code>.</li>
+          </ul>
+          <h3 className="mt-8 text-xl font-bold">Raccourcis</h3>
+          <p className="mt-3 text-sm leading-relaxed text-white/85">
+            <code>sayrhazi server</code> ouvre le dashboard web sur <code>http://localhost:8363</code> (état du workflow, rapports, création et suppression de discussions via l'API native OpenCode). <code>sayrhazi-tui</code> n'est plus distribué (supprimé).
+          </p>
+        </div>
+      </section>
+
       <section className="grille-pointee-sombre bg-encre" aria-labelledby="titre-liens">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
           <h2 id="titre-liens" className="text-3xl font-bold">Aller plus loin</h2>

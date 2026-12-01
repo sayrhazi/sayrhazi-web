@@ -1,63 +1,63 @@
 task_id: FEATURE-003
 agent: qa
 status: VALIDÉ AVEC RÉSERVES
-completed_at: "2026-11-24T13:18:44+00:00"
-summary: Corrections Hadji vérifiées au navigateur réel : trois synthèses complétées, liens doc rendus, section des rôles BUILD-FRONT/BUILD-BACK visible, console zéro erreur et responsive conforme ; réserve persistante sur l'annonce 0.16.0 face au noyau 0.17.0 et sur la chronologie des versions.
+completed_at: "2026-12-01T10:27:58+00:00"
+summary: Décision 29 et dernière retouche vérifiées : backend.txt régénéré en bloc unique, TERMINÉ résiduel remplacé, coquille absente, rendu et copie conformes ; réserve MOYENNE sur plan.txt non clôturé et FAIBLE sur les doublons de contrat et la chronologie.
 ---
-Date système réelle : 2026-11-24T13:18:44+00:00
+Date système réelle : 2026-12-01T10:27:58+00:00
 Projet : Sayrhazi-web — Le site vitrine du système agentic Sayrhazi
 Type : website
 Stack : TypeScript / React, Vite.js, Tailwind (React Router v6, yarn, http://localhost:5175)
 Tâche : FEATURE-003
 Auteur : Zawadi (agent : qa, rôle stable, nom d'affichage Zawadi)
-Horodatage completed_at : "2026-11-24T13:18:44+00:00"
-Résumé (summary) : Corrections Hadji vérifiées au navigateur réel : trois synthèses complétées, liens doc rendus, section des rôles BUILD-FRONT/BUILD-BACK visible, console zéro erreur et responsive conforme ; réserve persistante sur l'annonce 0.16.0 face au noyau 0.17.0 et sur la chronologie des versions.
-Mode de test : navigateur réel via Playwright sur http://localhost:5175 (serveur du projet déjà en écoute, HTTP 200 sur /versions, sans rechargement ni redémarrage) — routes /, /versions et /agents, mesures évaluées (texte des points, dates, href/target/rel, comptages, scrollWidth, titres de section), responsive 390 et 923/1280, console ; lecture ciblée des fichiers modifiés depuis le dernier rapport QA ; mise en ligne non recontrôlée ce tour.
+Horodatage completed_at : "2026-12-01T10:27:58+00:00"
+Résumé (summary) : Décision 29 et dernière retouche vérifiées : backend.txt régénéré en bloc unique, TERMINÉ résiduel remplacé, coquille absente, rendu et copie conformes ; réserve MOYENNE sur plan.txt non clôturé et FAIBLE sur les doublons de contrat et la chronologie.
+Mode de test : navigateur réel via Playwright sur http://localhost:5175 (serveur du projet déjà en écoute, HTTP 200, ni rechargé ni redémarré) — routes /, /versions, /agents et /demarrage, mesures DOM (occurrences de `fullstack.txt (scope`, `TERMINÉ` résiduel, badges, numérotation, comptages h3/li, href/target/rel, scrollWidth), clic réel sur le bouton de copie avec lecture immédiate de l'état accessible, responsive 390 px et bureau, console ; lecture ciblée des rapports modifiés depuis la dernière QA ; mise en ligne non recontrôlée ce tour.
 
 Contexte et sources :
-- Configuration relue dans `.opencode/sayrhazi.yaml` (project.name Sayrhazi-web, seule source de vérité, runtime.local_url http://localhost:5175, agents.qa Zawadi, workflow.version 0.17.0).
-- Nouveau rapport d'Ali relu dans `.opencode/resume/frontend.txt` (FEATURE-003, agent build-front, VALIDÉ, 2026-11-24T13:12:56+00:00) : corrections des 7 points de review.txt (Hadji, 2026-11-24T11:41:13+00:00), rapport aligné sur 0.16.0, contrat machine unique, 3 synthèses tronquées complétées, chronologie 0.14.2/0.14.1 consignée INFORMATIF, décision 21 consignée, yarn lint vert ; rendu réel renvoyé à Zawadi.
-- Mémoire QA : mon rapport précédent (VALIDÉ AVEC RÉSERVES du 2026-11-24T12:24:20+00:00) relu puis archivé dans `.opencode/history/qa-log.md` avant remplacement ; seul `.opencode/resume/qa.txt` produit au présent tour.
-- Fichiers modifiés depuis le tour précédent, relus en ciblé : `src/data/versions.ts` (3 synthèses complétées), `src/pages/Versions.tsx` (liens rendus aussi sur la dernière version), `src/pages/Accueil.tsx` et `index.html` (horodatages actualisés, contenu inchangé), `src/data/agents.ts`, `src/pages/Agents.tsx` et `src/components/SectionAgent.tsx` (décision 21) ; aucun autre fichier relu (lecture frugale).
-- Acquis non revérifiés : review.txt CORRECTIONS NÉCESSAIRES du 2026-11-24T11:41:13+00:00, security.txt VALIDÉ AVEC RÉSERVES du 2026-11-24T12:20:47+00:00 tels que consignés par Ali ; le recontrôle Hadji sur le livrable corrigé reste dû selon le plan.
+- Configuration relue dans `.opencode/sayrhazi.yaml` : `project.name` Sayrhazi-web, seule source de vérité, `workflow.version` 0.17.3, `runtime.local_url` http://localhost:5175, `agents.qa` Zawadi. Aucune valeur `A_COMPLETER` relevée.
+- Rapport demandé relu dans `.opencode/resume/backend.txt` (FEATURE-003, Ali au nom du rôle build-back, `VALIDÉ`, 2026-12-01T10:16:59+00:00) : régénération décidée au point 29 du plan, alignée sur 0.17.3, un seul bloc contrat machine en tête (`task_id`, `agent: build-front`, `status: VALIDÉ`, horodatage ISO réel), vitrine statique sans API ni secret, unique composant backend `scripts/sync-noyau.cjs` en `predev`, `prebuild` et `sync`. La MOYENNE de traçabilité sur `backend.txt` est levée ; l'écart avec l'usage courant (`build-back`/`TERMINÉ`) est ici explicitement autorisé par la décision 29 et n'est pas traité comme une anomalie.
+- Plan relu dans `.opencode/resume/plan.txt` (completed_at 2026-12-01T10:19:58+00:00) : la décision 29 impose la régénération de `backend.txt` et la mise à jour du plan ; le `status` est passé de `À IMPLÉMENTER` à `EN COURS`, mais la décision 29 reste marquée `À FAIRE` (ligne 93), la ligne 100 demande encore la régénération, et le verdict du rôle reste « EN COURS (Ali à l'œuvre, scope : frontend) — Objectif final : VALIDÉ pour tous » (voir MOYENNE).
+- Rapport d'Ali relu dans `.opencode/resume/frontend.txt` (FEATURE-003, build-front, VALIDÉ, 2026-12-01T10:24:44+00:00) : espace explicite préservé dans `fullstack.txt (scope fullstack` et `TERMINÉ` résiduel remplacé par « terminé sa section frontend » dans `src/pages/Accueil.tsx`, `yarn lint` vert. Deux blocs de contrat machine subsistent en tête du rapport (`build-front` puis `frontend`), alors que Hadji demandait de n'en conserver qu'un.
+- Acquis lus sans refaire leurs vérifications : `review.txt` VALIDÉ AVEC RÉSERVES (Hadji, 2026-12-01T09:53:44+00:00) et `security.txt` VALIDÉ AVEC RÉSERVES (Hifadhui, 2026-12-01T09:52:21+00:00). Hadji signale notamment les blocs de contrat dupliqués et le `TERMINÉ` résiduel de l'accueil ; Hifadhui confirme l'absence de surface d'attaque exploitable avec des réserves d'hygiène.
+- Mémoire QA : mon rapport précédent (VALIDÉ AVEC RÉSERVES du 2026-12-01T09:53:36+00:00) relu puis archivé intégralement dans `.opencode/history/qa-log.md` avant remplacement ; seul `.opencode/resume/qa.txt` est produit au présent tour.
+- Horodatages relevés : `backend.txt` à 10:18:23+00:00, `plan.txt` à 10:20:47+00:00, `Accueil.tsx` à 10:24:21+00:00, `frontend.txt` à 10:25:25+00:00 ; les autres sources n'ont pas changé depuis 09:43:52+00:00. La QA porte sur l'état de travail au 2026-12-01T10:27:58+00:00.
 
 Vérifications effectuées au navigateur réel :
-- Route `/versions` : titre « Versions — Sayrhazi » ; chapeau « Liste reprise du journal des changements du noyau à la release 0.16.0 du 2026-11-14 » ; 40 `h3` mesurés en ordre décroissant, article « Dernière version » à 6 points.
-- Correction 3 de Hadji vérifiée dans le rendu : le point 1 de la 0.16.0 se termine désormais par « tooltip au survol dans « Sélectionner un modèle » (Entrées / Raisonnement). » ; les points 2 et 3 de la 0.15.0 se terminent par « plus de discussions dupliquées dans la sidebar. » et « ouverture d'une discussion existante en bas de page. » — les trois troncatures en pleine citation ont disparu de l'observable.
-- Correction de ma réserve FAIBLE 03 admise en lecture et non régressée : `Versions.tsx` rend désormais `derniere.liens` dans l'article « Dernière version » avec `target="_blank"` et `rel="noreferrer noopener"`. La 0.16.0 n'ayant pas de champ `liens`, aucun lien n'est affiché dans cet article au présent tour ; l'effet avec des données pourvues de liens n'a donc pas pu être observé (limite).
-- Liens d'édition d'Ali conservés : 0.14.0 avec 2 liens doc, 0.13.3 avec 1 lien ; section « Documentation du noyau Sayrhazi » avec 6 href statiques (tree/main/docs, agents.md, architecture.md, automation.md, installation.md, reports.md), tous sur `sayrhazi/sayrhazi`, avec `rel="noreferrer noopener"`.
-- Anomalie chronologique confirmée dans le rendu : 0.14.2 et 0.14.1 affichent 2026-10-04 alors qu'elles précèdent 0.14.0 (2026-10-22) et 0.13.3 (2026-10-20) dans l'ordre décroissant des numéros ; Ali l'a collationnée au CHANGELOG du noyau et consignée INFORMATIF — date source, pas une erreur de génération frontale.
-- Route `/` : annonce « Nouveau — Sayrhazi 0.16.0 disponible », badge « v0.16.0 », lien « Consulter les notes de la release → » ; bloc « Transition réelle — implémentation → Hadji » actualisé avec « 01 · L'implémentation (Ali : frontend.txt · Bamse : backend.txt) ». Hero mobile à 390 px sans débordement (375/375), hamburger présent.
-- Route `/agents` : 6 cartes, titres de section « Ali BUILD-FRONT — INTERFACE FRONTEND » et « Bamse BUILD-BACK — BACKEND ET LOGIQUE SERVEUR » (CSS `uppercase`), mentions de frontend.txt et backend.txt, source « release 0.14.0 (2026-10-22) » ; la décision 21 est observable. Aucun débordement (923/923).
-- Console : 0 erreur sur les trois routes ; 2 avertissements React Router v7 connus, non bloquants.
-- Responsive : `/versions` sans dépassement à 390 px (375/375) et en bureau (923/923 au viewport 1280) ; 40 `h3` conservés en mobile.
-- `yarn lint` admis vert depuis frontend.txt, non rejoué (aucune ligne de code modifiée par la QA).
+- Route `/` : titre « Sayrhazi — Chaque étape laisse une trace », badge « v0.17.3 », annonce « NOUVEAU — SAYRHAZI 0.17.3 DISPONIBLE ». Numérotation confirmée dans l'ordre : « 01 / DANS LE WORKFLOW », « 02 / RÔLES & WORKFLOW », « 03 / LE PROTOCOLE ». Transition lue : « Ali : frontend.txt, statut PROPOSÉ/VALIDÉ · Bamse : backend.txt, statut TERMINÉ » ; les deux occurrences restantes de `TERMINÉ` sur la page sont légitimes (statut attendu de Bamse et transition réelle).
+- Coquille et résidu éditorial : zéro correspondance pour `fullstack\.txt\(scope` sans espace sur `/` et `/agents` ; les trois occurrences affichent « fullstack.txt (scope fullstack ». La phrase du bloc Bamse se lit désormais « uniquement après qu'Ali a terminé sa section frontend » : la FAIBLE de Hadji sur le `TERMINÉ` résiduel est levée dans le rendu.
+- Route `/versions` : 44 `h3` de 0.17.3 à 0.1.0, 178 `li`, zéro texte se terminant par « … », 10 liens externes `target="_blank"` tous pourvus de `rel="noreferrer noopener"` complet. Anomalie chronologique inchangée : 0.14.2 et 0.14.1 portent 2026-10-04 alors qu'elles précèdent 0.14.0 (2026-10-22) et 0.13.3 (2026-10-20).
+- Route `/demarrage` : trois boutons de copie ; clic Playwright réel sur « Copier la commande tunda sayrhazi », lecture immédiate donnant `aria-pressed="true"`, sr-only « Copié » et zéro dialogue `alert`. Trois liens externes, tous avec `rel` complet.
+- Route `/agents` : huit liens externes, tous avec `rel` complet, aucune coquille rendue, sections et cartes conservées.
+- Console : 0 erreur sur les quatre routes et le clic de copie ; deux avertissements par route, tous connus des drapeaux futurs React Router v7 (`v7_startTransition`, `v7_relativeSplatPath`), non bloquants.
+- Responsive : à 390 px, `/` mesure `scrollWidth` 375 pour `clientWidth` 375 avec bouton hamburger présent ; en bureau, les routes mesurent 923/923 ou 1265/1265 selon le viewport. Aucun défilement horizontal observé.
+- Vérifications lourdes non rejouées : `yarn lint` et `yarn build` admis verts depuis `frontend.txt` du 10:24:44 ; `yarn sync`, `yarn test` et le round-trip de `blocsCommits()` admis depuis `backend.txt`, `review.txt` et `security.txt`. La QA n'a ni modifié le code ni exécuté le script de synchronisation.
 
 Problèmes :
 - Aucun problème CRITIQUE.
 - Aucun problème HAUTE.
-- MOYENNE 01 — Annonce de version en retard sur le noyau, désormais hors périmètre Ali mais toujours observable. Preuve : le navigateur affiche « Nouveau — Sayrhazi 0.16.0 disponible » et `workflow.version` vaut 0.17.0 dans la configuration ; Ali a aligné son rapport sur 0.16.0 et consigné l'écart en INFORMATIF pour Lawibrahim. Impact : le message « Nouveau » présente comme récente une release devancée par le noyau ; aucune conséquence fonctionnelle. Suite : arbitrage noyau/sync (montée à 0.17.0 ou maintien assumé de 0.16.0). Le décalage rapport/état signalé au tour précédent est, lui, levé.
-- FAIBLE 01 — Anomalie chronologique visible : 0.14.2 et 0.14.1 datés 2026-10-04 figurent avant 0.14.0 (2026-10-22) et 0.13.3 (2026-10-20). Source : CHANGELOG du noyau, selon le rapport d'Ali ; impact : lecture des notes légèrement déroutante, sans blocage. Suite : consigner côté noyau.
-- FAIBLE 02 — Risque de régression des 3 synthèses corrigées manuellement : `scripts/sync-noyau.cjs` coupe encore à l'intérieur d'une citation quand la source dépasse `MAX_POINT` (240) ; une prochaine sync régénérera les troncatures. Ali ne modifie pas ce script (hors périmètre build-front) ; recommandation à Bamse/Lawibrahim de durcir `condense`.
-- FAIBLE 03 — Effet du rendu des liens sur la dernière version non observé avec des données pourvues de liens (la 0.16.0 n'en a pas) ; correction admise en lecture et sans régression.
-- FAIBLE 04 — `integration.playwright_available: false` dans `.opencode/sayrhazi.yaml` alors que la QA navigateur réelle est effectuée ; drapeau à aligner (reconduit).
-- FAIBLE 05 — Recontrôle Hadji sur le livrable corrigé du 2026-11-24T13:12:56+00:00 encore dû (son verdict CORRECTIONS NÉCESSAIRES porte sur le livrable du 11:41).
-- FAIBLE 06 — Presse-papiers réel, clavier physique, lecteur d'écran et colorimètre non vérifiés ; jugement colorimétrique fin non porté (aucune capture lisible par ce modèle ce tour).
-- FAIBLE 07 — Mise en ligne non recontrôlée (aucun commit ni push ordonnés) ; QA sous `/sayrhazi-web/` réservée à un push explicite.
+- MOYENNE (traçabilité) — `.opencode/resume/plan.txt` reste au verdict « EN COURS » avec objectif final « VALIDÉ pour tous » non atteint, et la décision 29 y est encore marquée `À FAIRE` alors que `backend.txt` a été régénéré conformément à cette décision et que la retouche d'accueil est vérifiée. La ligne 100 reprend l'ancienne consigne de régénération. Hadji avait classé cette désynchronisation MOYENNE ; elle empêche encore le passage attendu à « tous VALIDÉ ». Suite : clôture du plan par Lawibrahim, sans écriture par la QA.
+- FAIBLE 01 (rapports) — `.opencode/resume/frontend.txt` conserve deux blocs de contrat machine en tête (`build-front` puis `frontend`) alors que `review.txt` du 09:53:44 demandait de retirer le second. `backend.txt` est désormais conforme au bloc unique exigé par la décision 29. Impact : lecture automate ambiguë du rapport frontend, sans effet sur le rendu. Suite : arbitrage entre Hadji et Ali sur l'interprétation du contrat frontend.
+- FAIBLE 02 (traçabilité des horodatages) — `security.txt` porte `completed_at: "2026-12-01T09:52:21+00:00"` mais sa ligne 12 déclare auditer `backend.txt` du `2026-12-01T10:16:59+00:00`, soit un rapport postérieur de vingt-quatre minutes à son propre horodatage. Impact : la couverture de l'audit final est difficile à dater ; le contenu de l'audit n'est pas requalifié ici, autorité Hifadhui réservée.
+- FAIBLE 03 — Anomalie chronologique reconduite : 0.14.2 et 0.14.1 (2026-10-04) précèdent 0.14.0 (2026-10-22) et 0.13.3 (2026-10-20). Origine : dates du CHANGELOG du noyau. Suite : arbitrage Lawibrahim.
+- FAIBLE 04 — Recontrôles des autorités non alignés : `review.txt` (09:53:44) et `security.txt` (09:52:21) sont antérieurs à la dernière retouche de `Accueil.tsx` livrée à 10:24:44. La QA confirme l'effet de cette retouche dans le rendu, mais aucun accusé de réception de Hadji ni de Hifadhui n'est encore versé pour ce livrable.
+- FAIBLE 05 — Réserves de sécurité reconduites hors autorité QA : `og:image` non observé en ligne, absence d'en-têtes de sécurité versionnés, tiers Google Fonts, validation de schéma des href dans le champ `liens`, actions Pages non épinglées aux SHA, `@playwright/mcp` non épinglé et entrées `.gitignore` signalées par Hifadhui.
+- FAIBLE 06 — Presse-papiers vérifié par l'état accessible du bouton et l'absence de dialogue, mais le contenu effectivement copié n'a pas été relu ; clavier physique, lecteur d'écran et colorimètre non vérifiés en contexte automatisé.
+- FAIBLE 07 — Mise en ligne non recontrôlée (aucun commit ni push ordonnés) ; la QA sous la base Pages `/sayrhazi-web/` et le repli `404.html` restent réservés à un push explicite.
 
 Limites :
-- Serveur de développement ni rechargé ni redémarré par règle (il appartient au gestionnaire) ; instance en écoute testée telle quelle, servant bien les corrections d'Ali.
-- Capture non produite ce tour : aucun jugement visuel subjectif (harmonie, alignement fin, contraste perçu) n'est affirmé ; seules les mesures DOM et la console ont servi au verdict.
-- Vérifications lourdes non rejouées : `yarn lint`, `yarn build`, `yarn test` et scripts de sync admis depuis le rapport d'Ali.
-- Liens GitHub externes vérifiés structurellement (href, target, rel) mais non ouverts ce tour ; contenu distant non collationné.
-- Contrainte de ne modifier aucun code source respectée : seul `.opencode/history/qa-log.md` (archive) et `.opencode/resume/qa.txt` (rapport) ont été écrits.
+- Serveur de développement ni rechargé ni redémarré par règle (il appartient au gestionnaire) ; instance en écoute testée telle quelle, servant l'état de travail au 2026-12-01T10:27:58+00:00.
+- Aucune capture produite ni interprétée : aucun jugement subjectif d'harmonie, d'alignement fin ou de contraste perçu n'est affirmé ; seules les mesures DOM, l'état accessible et la console ont servi au verdict.
+- Vérifications lourdes non rejouées : `yarn lint`, `yarn build`, `yarn test`, `yarn sync` et test de round-trip de `blocsCommits()` ; admis depuis les rapports d'Ali, Hadji et Hifadhui.
+- Liens GitHub externes vérifiés structurellement (href, target, rel) mais non ouverts ce tour ; le contenu distant et l'exactitude mot pour mot des notes face au CHANGELOG n'ont pas été collationnés.
+- Base Pages (`/sayrhazi-web/`) non observable localement (dev servi en `/`) ; reproduction en ligne non effectuée.
+- Contrainte de ne modifier aucun code source respectée : seul `.opencode/history/qa-log.md` (archive) et `.opencode/resume/qa.txt` (rapport) ont été écrits ; `plan.txt`, `review.txt`, `security.txt`, `frontend.txt`, `backend.txt` et `fullstack.txt` n'ont jamais été ouverts en écriture.
 
 Suite :
-- Lawibrahim : arbitrer 0.16.0 servi contre 0.17.0 configuré et consigner l'anomalie de chronologie côté noyau.
-- Hadji : review du livrable corrigé du 2026-11-24T13:12:56+00:00 (7 points traités, 3 synthèses, rôles, contrat machine unique).
-- Bamse : durcir `condense` dans `scripts/sync-noyau.cjs` pour ne jamais couper une citation ou une parenthèse.
-- Hifadhui : audit du livrable corrigé (champ `liens`, href externes, rel) sans refaire les mesures du présent rapport.
-- Gestionnaire : ordonner commit et push si mise en ligne voulue, puis rejouer la QA en ligne (contenu 0.16.0, liens doc, repli 404 sous `/sayrhazi-web/`) ; aligner `integration.playwright_available`.
+- Lawibrahim : clore `plan.txt` selon la décision 29 (statut et verdict VALIDÉ, décision marquée FAIT, consigne obsolète ligne 100 retirée) et arbitrer la chronologie des 0.14.x.
+- Hadji et Hifadhui : accusé de réception sur le livrable du 2026-12-01T10:24:44+00:00, et éclaircissement de l'horodatage de `security.txt` pour Hifadhui.
+- Ali : trancher avec Hadji le nombre de blocs de contrat machine attendus dans `frontend.txt`.
+- Gestionnaire : ordonner commit et push si la mise en ligne est voulue, puis rejouer la QA en ligne (0.17.3, liens doc, repli 404 sous `/sayrhazi-web/`).
 - Archivage FEATURE-003 dans `.opencode/features/FEATURE-003.md` à la clôture confirmée.
 
 Verdict du rôle : VALIDÉ AVEC RÉSERVES.

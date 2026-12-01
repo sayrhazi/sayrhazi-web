@@ -6,12 +6,12 @@ export interface Agent {
   fichier: string;
 }
 
-/* Contenu gelé sur le noyau à la release en cours (0.16.0 du 2026-11-14).
+/* Contenu gelé sur le noyau à la release en cours (0.17.3 du 2026-11-28).
    Sources : README.md, docs/installation.md, docs/agents.md, package.json (sayrhazi).
    Aucune affirmation du thème v0.5.0 n'est reprise. */
 
-export const VERSION_NOYAU = "0.16.0";
-export const DATE_NOYAU = "2026-11-14";
+export const VERSION_NOYAU = "0.17.3";
+export const DATE_NOYAU = "2026-11-28";
 
 export const PRESENTATION =
   "Sayrhazi est un workflow multi-agents portable pour structurer le développement logiciel, orchestré via OpenCode. Chaque agent a un rôle précis et cloisonné.";

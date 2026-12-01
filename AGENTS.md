@@ -28,8 +28,21 @@ Ce projet utilise le workflow Sayrhazi. Les agents lisent `.opencode/sayrhazi.ya
 - Statuts (`TERMINÉ` = achèvement, `VALIDÉ` = verdict) : Lawibrahim `À IMPLÉMENTER / INFORMATIF / VALIDÉ`, Bamse `EN COURS / TERMINÉ / BLOQUÉ`, Ali `PROPOSÉ / VALIDÉ`, Hadji et Hifadhui `VALIDÉ / VALIDÉ AVEC RÉSERVES / CORRECTIONS NÉCESSAIRES`, Zawadi ajoute `À COMPLÉTER`.
 - Aucun secret, token ou mot de passe dans les rapports.
 
-## 4. Règles locales du projet — À COMPLÉTER
+## 4. Règles locales du projet
 
-Ajouter ici les règles propres à ce projet (stack, conventions, architecture, commandes spécifiques, exigences qualité) :
+Règles propres à ce projet (stack, conventions, architecture, commandes, exigences qualité) :
 
-- Rien pour le moment
+- Stack : TypeScript / React 18, Vite.js 5, Tailwind CSS 3, React Router v6, yarn.
+- Gestionnaire de paquets : yarn (commandes dans `.opencode/sayrhazi.yaml` : install, dev, build, test, lint).
+- Serveur de dev : `yarn dev` sur le port 5175 (Vite), URL locale `http://localhost:5175`.
+- Build : `yarn build` = `tsc --noEmit && vite build` + copie `index.html` → `404.html` (repli Pages). Base conditionnelle : `/sayrhazi-web/` en CI, `/` en dev.
+- Lint : `yarn lint` = `tsc --noEmit`. Aucune erreur TypeScript tolérée.
+- Tests : `yarn test` = message informatif (site statique, pas de tests unitaires ; vérification par `yarn build` et relecture).
+- Composants : PascalCase, un composant par fichier dans `src/components/`, pages dans `src/pages/`, données dans `src/data/`.
+- Styles : Tailwind uniquement, classes utilitaires ; tokens couleur `bg-encre`, `text-chartreuse`, `text-white/85` ; pas de CSS custom sauf `src/index.css`.
+- Accessibilité : contraste AA minimum sur les couples texte/fond ; focus visible conservé ; `main#contenu` avec `tabIndex={-1}` et focus programmatique.
+- Typographie française : accents, apostrophes, cédilles ; pas d'emojis dans le travail.
+- Responsive : mobile d'abord (390 px) puis desktop (1280 px) ; pas de défilement horizontal.
+- Liens externes : `target="_blank"` avec `rel="noreferrer noopener"` systématique.
+- Aucun appel réseau au runtime ; données statiques figées au build via `scripts/sync-noyau.cjs`.
+- Pas de nouveau design ni de `design.txt` pour ce projet (arbitrage Ali : contenu uniquement).

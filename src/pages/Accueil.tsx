@@ -78,9 +78,61 @@ export default function Accueil() {
         </div>
       </section>
 
+      <section className="border-y border-white/15 bg-encre" aria-labelledby="titre-roles">
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-white/85">02 / <span className="text-chartreuse">Rôles &amp; workflow</span></p>
+          <h2 id="titre-roles" className="mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
+            Six rôles, <span className="text-white">un relais précis.</span>
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-white/20 bg-encre p-6 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-white/60">builder-front — Ali</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/85">
+                Pose les briques visuelles à partir de <code>plan.txt</code> : maquettes, écrans, composants,
+                responsive, thèmes. Écrit <code>frontend.txt</code> (scope frontend) ou la section frontend de
+                <code> fullstack.txt</code> (scope fullstack, avant Bamse). Crée la structure visuelle neuve, sans
+                toucher à l'existant ni à la logique.
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/20 bg-encre p-6 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-white/60">builder-back — Bamse</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/85">
+                Inspecte le projet, applique les décisions validées, implémente la tâche et exécute les vérifications.
+                Écrit <code>backend.txt</code> (scope backend) ou la section backend de <code>fullstack.txt</code>
+                {" "}(scope fullstack, uniquement après qu'Ali a terminé sa section frontend). Seul à
+                modifier le code existant et la logique.
+              </p>
+            </div>
+          </div>
+          <div className="mt-6 rounded-xl border border-white/20 bg-encre p-6 text-white">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-white/60">Interaction dans le workflow</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/85">
+              <code>build-front</code> (Ali) → <code>review</code> (Hadji) → <code>security</code> (Hifadhui) →
+              <code> visual_qa</code> (Zawadi) → <code>rework</code> → <code>build-back</code> (Bamse) si besoin.
+              Scopes : <code>frontend</code>, <code>backend</code>, <code>fullstack</code>. Statuts attendus :
+              <code> PROPOSÉ</code>/<code>VALIDÉ</code> pour Ali, <code>TERMINÉ</code> pour Bamse.
+            </p>
+            <ul className="mt-4 space-y-1 text-sm text-white/85">
+              <li>
+                <a href="https://github.com/sayrhazi/sayrhazi/blob/main/docs/automation.md" target="_blank" rel="noreferrer noopener" className="text-chartreuse hover:underline">
+                  Automatisation ↗
+                </a>
+                {" "}— flux, verrou et archivage.
+              </li>
+              <li>
+                <a href="https://github.com/sayrhazi/sayrhazi/blob/main/docs/agents.md" target="_blank" rel="noreferrer noopener" className="text-chartreuse hover:underline">
+                  Agents et rôles ↗
+                </a>
+                {" "}— les six rôles, leurs couleurs et l'ordre courant.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="grille-pointee-sombre bg-encre" aria-labelledby="titre-protocole">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="font-mono text-xs uppercase tracking-widest text-white/85">02 / <span className="text-chartreuse">Le protocole</span></p>
+          <p className="font-mono text-xs uppercase tracking-widest text-white/85">03 / <span className="text-chartreuse">Le protocole</span></p>
           <h2 id="titre-protocole" className="mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
             Chaque étape <span className="text-white">laisse une trace.</span>
           </h2>
@@ -108,7 +160,7 @@ export default function Accueil() {
               </p>
               <ol className="mt-4 space-y-3 text-sm">
                 <li className="rounded-lg border border-white/15 p-3">
-                  <strong>01 · L'implémentation</strong> (Ali : <code>frontend.txt</code> · Bamse : <code>backend.txt</code>) écrit son rapport avec le statut <code>TERMINÉ</code>.
+                  <strong>01 · L'implémentation</strong> (Ali : <code>frontend.txt</code>, statut <code>PROPOSÉ</code>/<code>VALIDÉ</code> · Bamse : <code>backend.txt</code>, statut <code>TERMINÉ</code>) écrit son rapport.
                 </li>
                 <li className="rounded-lg border border-chartreuse bg-encre p-3">
                   <strong>02 · Moteur</strong> vérifie le contrat : <code>task_id</code> et statut autorisé.

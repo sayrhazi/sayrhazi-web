@@ -14,6 +14,10 @@
 # `source` et le `verified_at` servent à tracer d'où vient la valeur.
 
 models:
+  opencode/seaglass-alpha-free:
+    context_tokens: 1048576
+    source: relevé automatique par Sayrhazi via OpenCode (/config/providers)
+    verified_at: "2026-11-29"
   opencode/tidepool-alpha-free:
     context_tokens: 1048576
     source: relevé automatique par Sayrhazi via OpenCode (/config/providers)
@@ -127,13 +131,13 @@ models:
     source: relevé automatique par Sayrhazi via OpenCode (/config/providers)
     verified_at: "2026-11-24"
   google/lyria-3-clip-preview:
-    context_tokens: 1048576
+    context_tokens: 131072
     source: relevé automatique par Sayrhazi via OpenCode (/config/providers)
-    verified_at: "2026-11-24"
+    verified_at: "2026-11-29"
   google/lyria-3-pro-preview:
-    context_tokens: 1048576
+    context_tokens: 131072
     source: relevé automatique par Sayrhazi via OpenCode (/config/providers)
-    verified_at: "2026-11-24"
+    verified_at: "2026-11-29"
   google/gemini-3.1-pro-preview:
     context_tokens: 1048576
     source: relevé automatique par Sayrhazi via OpenCode (/config/providers)

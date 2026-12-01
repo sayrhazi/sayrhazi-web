@@ -5,11 +5,50 @@ export interface EntreeVersion {
   liens?: { nom: string; href: string }[];
 }
 
-/* Liste figée au build depuis CHANGELOG.md du noyau à la release 0.16.0 (2026-11-14).
+/* Liste figée au build depuis CHANGELOG.md du noyau à la release 0.17.3 (2026-11-28).
    Synchronisée par scripts/sync-noyau.cjs (prebuild) ou figée manuellement.
    Aucun appel réseau au runtime : ces données sont statiques. */
 
 export const VERSIONS: EntreeVersion[] = [
+  {
+    version: "0.17.3",
+    date: "2026-11-28",
+    points: [
+      "Suppression du hook postinstall (vérification d'environnement).",
+      "Fix Ctrl+C sur sayrhazi server : le thread watcher est désormais daemon (il ne bloque plus la sortie du processus) et les sorties d'opencode serve passent en DEVNULL (évite le blocage des pipes).",
+      "sayrhazi remove retire aussi agent_sync.py (résidu legacy).",
+      "watch-work.py : retrait de la gestion Ctrl+C dans la boucle (le serveur est désormais le seul point de contrôle).",
+    ],
+  },
+  {
+    version: "0.17.2",
+    date: "2026-11-28",
+    points: [
+      "Noyau runtime léger : watch-work.py, services.py, sayrhazi-modules.py, sayrhazi-serveur.py, agent_sync.py et static/ ne sont plus copiés dans .opencode/.",
+      "Nouvelle commande sayrhazi upgrade (machine) pour mettre à jour le noyau via npm.",
+      ".opencode/.gitignore géré (entrées OpenCode + state/, backup/, __pycache__/, *.pyc), idempotent.",
+    ],
+  },
+  {
+    version: "0.17.1",
+    date: "2026-11-28",
+    points: [
+      "Fix checker/tunda : controls: {review: OK, ...} est désormais lu comme un mapping.",
+      "Config : agents.designer et agents.builder sont retirés au profit de agents.builder-front / agents.builder-back.",
+      "Dashboard : l'indicateur d'usage du contexte repart de 0 % à l'ouverture d'une nouvelle discussion, sans reprendre la session quittée.",
+    ],
+  },
+  {
+    version: "0.17.0",
+    date: "2026-11-24",
+    points: [
+      "CLI : sayrhazi [chemin] (dont sayrhazi .) installe depuis le noyau puis contrôle.",
+      "Retrait de build.txt et design.txt : watcher, état, contrôles, schéma et fiches agents passent à backend.txt/frontend.txt (repli backend.txt TERMINÉ -> Hadji).",
+      "Watcher : chaîne automatique sans Bamse quand Ali est en auto: true (déclenchement sur frontend.txt VALIDÉ).",
+      "Dashboard : activité du jour lue dans le journal, bulles lancées par le watcher et agents en cours identifiés, tokens affichés même sans fenêtre connue.",
+      "sayrhazi server aligne .opencode/models.yaml sur le catalogue OpenCode (modèles encore proposés, gratuits en tête).",
+    ],
+  },
   {
     version: "0.16.0",
     date: "2026-11-14",

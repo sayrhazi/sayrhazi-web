@@ -1,6 +1,6 @@
 // scripts/sync-noyau.cjs — Synchronise la vitrine sur le noyau Sayrhazi.
 //
-// Exécuté en `prebuild` (build uniquement, jamais au runtime) : lit la
+// Exécuté au build et en dev via predev (plus sync manuel), jamais au runtime : lit la
 // version et le journal du noyau, met à jour `src/data/site.ts`
 // (VERSION_NOYAU, DATE_NOYAU, commentaire d'en-tête) et ajoute à
 // `src/data/versions.ts` les entrées absentes du fichier committé.
@@ -109,13 +109,22 @@ function condense(bullet) {
   let texte = brut(bullet);
   const SEPARATEURS = /[.](\s|$)| — | : | ; /;
   const nettoyer = (s) => s.replace(/[.:;—\s(]+$/, "");
-  const couper = (debut) => {
-    const m = texte.slice(debut).search(SEPARATEURS);
-    return m < 0 ? -1 : debut + m;
-  };
   const equilibre = (fin) => {
     const avant = texte.slice(0, fin);
-    return (avant.match(/\(/g) || []).length <= (avant.match(/\)/g) || []).length;
+    const parens = (avant.match(/\(/g) || []).length - (avant.match(/\)/g) || []).length;
+    const guillemets = (avant.match(/«/g) || []).length - (avant.match(/»/g) || []).length;
+    return parens === 0 && guillemets === 0;
+  };
+  const couper = (debut) => {
+    let i = debut;
+    while (i < texte.length) {
+      const m = texte.slice(i).search(SEPARATEURS);
+      if (m < 0) return -1;
+      const pos = i + m;
+      if (equilibre(pos)) return pos;
+      i = pos + 1;
+    }
+    return -1;
   };
   let coupe = couper(0);
   if (coupe > 0 && !equilibre(coupe)) {
@@ -135,7 +144,20 @@ function condense(bullet) {
   }
   texte = candidat;
   if (texte.length > MAX_POINT) {
-    texte = texte.slice(0, MAX_POINT).replace(/\s+\S*$/, "") + "…";
+    let coupeFin = MAX_POINT;
+    while (coupeFin > 0) {
+      const avant = texte.slice(0, coupeFin);
+      const parens = (avant.match(/\(/g) || []).length - (avant.match(/\)/g) || []).length;
+      const guillemets = (avant.match(/«/g) || []).length - (avant.match(/»/g) || []).length;
+      if (parens === 0 && guillemets === 0) break;
+      coupeFin -= 1;
+    }
+    if (coupeFin <= 0) {
+      // Aucune frontière équilibrée avant MAX_POINT : on ne tronque pas
+      // pour éviter un guillemet/parenthèse orphelin.
+      return texte;
+    }
+    texte = texte.slice(0, coupeFin).replace(/\s+\S*$/, "") + "…";
   }
   if (!/[.!?…]$/.test(texte)) texte += ".";
   return texte;
@@ -155,10 +177,10 @@ function cmpVersions(a, b) {
 function blocsCommits() {
   const contenu = fs.readFileSync(VERSIONS_TS, "utf8");
   const blocs = new Map();
-  const re = /  \{\n    version: "(\d+\.\d+\.\d+)",\n    date: "([^"]+)",\n    points: \[(.*?)\],\n  \}(,?)/gs;
+  const re = /  \{\n    version: "(\d+\.\d+\.\d+)",\n    date: "([^"]+)",\n    points: \[(.*?)\],\n(?:    liens: \[(.*?)\],\n)?  \}(,?)/gs;
   let m = re.exec(contenu);
   while (m) {
-    blocs.set(m[1], { date: m[2], inner: m[3] });
+    blocs.set(m[1], { date: m[2], inner: m[3], liensInner: m[4] || null });
     m = re.exec(contenu);
   }
   return { contenu, blocs };
@@ -231,7 +253,7 @@ async function main() {
 
   const parVersion = new Map();
   for (const [version, b] of blocs) {
-    parVersion.set(version, { date: b.date, inner: b.inner, committed: true });
+    parVersion.set(version, { date: b.date, inner: b.inner, liensInner: b.liensInner, committed: true });
   }
   const manquantes = [];
   for (const s of sections) {
@@ -239,6 +261,7 @@ async function main() {
       parVersion.set(s.version, {
         date: s.date,
         inner: `\n${formaterPoints(s.bullets)}\n    `,
+        liensInner: null,
         committed: false,
       });
       manquantes.push(s.version);
@@ -259,7 +282,8 @@ async function main() {
           .map((v, i) => {
             const e = parVersion.get(v);
             const virgule = i < ordre.length - 1 ? "," : "";
-            return `  {\n    version: ${JSON.stringify(v)},\n    date: ${JSON.stringify(e.date)},\n    points: [${e.inner}],\n  }${virgule}`;
+            const liensPart = e.liensInner ? `,\n    liens: [${e.liensInner}]` : "";
+            return `  {\n    version: ${JSON.stringify(v)},\n    date: ${JSON.stringify(e.date)},\n    points: [${e.inner}]${liensPart},\n  }${virgule}`;
           })
           .join("\n");
         let nouveau = `${contenuVersions.slice(0, pos + ancre.length)}${corps}\n];\n`;
